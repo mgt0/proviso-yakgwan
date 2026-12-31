@@ -4,10 +4,20 @@ __pycache__/
 .mypy_cache/
 .venv/
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+service-account*.json
+client_secret*.json
 *.db
 *.db-journal
 .firebase/
-firebase-debug.log
+*.log
+*.sqlite3
 
 # 작업 메모와 도구 설정 (이 PC에만)
 CLAUDE.md
@@ -16,4 +26,15 @@ AGENTS.md
 GEMINI.md
 PLAN.md
 .claude/
+.codex/
+.agents/
+.orca/
+.mcp.json
 .playwright-mcp/
+
+# OS와 편집기
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

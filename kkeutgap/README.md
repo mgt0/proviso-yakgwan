@@ -18,7 +18,7 @@ python -m pip install -r requirements.txt
 flutter build web --base-href /app/ --no-web-resources-cdn
 ```
 
-브라우저에서 `http://localhost:8020/app/`을 엽니다. 예시 약관, 예시 견적서, 보장 찾기, 비용 비교 예시는 인터넷과 API 키 없이 됩니다. `http://localhost:8020`은 비교만 되는 옛 화면(`static/`)입니다. 화면은 2024년 이후의 Chrome, Edge, Safari 17.4 이상에서 열립니다.
+브라우저에서 `http://localhost:8020/app/`을 엽니다. 예시 약관, 예시 견적서, 보험 혜택 찾기, 비용 비교 예시는 인터넷과 API 키 없이 됩니다. `http://localhost:8020`은 비교만 되는 옛 화면(`static/`)입니다. 화면은 2024년 이후의 Chrome, Edge, Safari 17.4 이상에서 열립니다.
 
 올린 문서를 AI로 읽으려면 API 키가 필요합니다. 저장소 맨 위에서 `.\start.cmd keys`를 실행해 묻는 대로 붙여 넣습니다. 이 폴더의 `.env.example`을 `.env`로 복사해 적어도 됩니다. 환경 변수로 넣어도 되고, 둘 다 있으면 환경 변수를 씁니다. `.env`는 저장소에 올라가지 않습니다. 키가 실제로 통하는지는 앱의 설정 → 연결 상태에서 봅니다.
 
