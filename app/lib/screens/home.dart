@@ -53,9 +53,9 @@ class _Main extends StatelessWidget {
         Main('약관 올리기', () => openTerms(context)),
         Center(child: Plain('예시 약관으로 먼저 보기', () => sampleTerms(context)))]),
       Block(children: [
-        Text('나에게 필요한 보장,\n빠진 것부터 찾아요', style: s.headlineSmall!.copyWith(fontSize: 24)), const Gap(8),
+        Text('나에게 필요한 보험 혜택,\n빠진 것부터 찾아요', style: s.headlineSmall!.copyWith(fontSize: 24)), const Gap(8),
         Note('질문 세 개로 추리고, 보험 증권을 올리면 이미 있는지 맞춰 봐요', big: true), const Gap(18),
-        Soft('필요한 보장 찾기', () => go(context, const Situation()), raised: true)]),
+        Soft('보험 혜택 찾기', () => go(context, const Situation()), raised: true)]),
       if (session.records.isNotEmpty) ...[
         const Gap(8), const Label('최근 기록'),
         for (final r in session.records.take(3)) Go('${r['title']}', () => _open(context, r), topic: _names[r['kind']], note: _when(r['saved'])), const Gap(20)],
@@ -86,7 +86,7 @@ void _open(BuildContext c, Json record) {
   });
 }
 
-const _names = {'terms': '약관', 'cover': '보장', 'quote': '견적서', 'compare': '비교'};
+const _names = {'terms': '약관', 'cover': '보험 혜택', 'quote': '견적서', 'compare': '비교'};
 
 String? _when(Object? saved) => saved is num ? korean(DateTime.fromMillisecondsSinceEpoch((saved * 1000).round())) : null;
 
@@ -106,7 +106,7 @@ class _RecordsState extends State<Records> {
     final shown = session.records.where((r) => kind == null || r['kind'] == kind).toList();
     final (empty, start, begin) = switch (kind) {
       'terms' => ('아직 풀어 본 약관이 없어요', '약관 올리기', () => openTerms(context)),
-      'cover' => ('아직 찾아본 보장이 없어요', '보장 찾기', () => go(context, const Situation())),
+      'cover' => ('아직 찾아본 보험 혜택이 없어요', '보험 혜택 찾기', () => go(context, const Situation())),
       'quote' => ('아직 쓴 견적서가 없어요', '견적서 쓰기', () => go(context, const QuoteForm())),
       'compare' => ('아직 비교한 곳이 없어요', '비용 비교', () => go(context, const Compare())),
       _ => ('아직 남은 기록이 없어요', '약관 올리기', () => openTerms(context)),

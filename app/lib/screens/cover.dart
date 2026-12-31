@@ -61,7 +61,7 @@ class _SituationState extends State<Situation> with Busy {
     final ready = step == 0 ? home != null : step == 1 ? work != null : true;
     return PopScope(canPop: step == 0, onPopInvokedWithResult: (done, _) => done ? null : _to(step - 1), child: Screen(
       title: '${step + 1} / 3', back: () => step == 0 ? Navigator.pop(context) : _to(step - 1),
-      bottom: Main(step < 2 ? '다음' : extras.isEmpty ? '해당 없어요' : '보장 추리기', ready ? () => step < 2 ? _to(step + 1) : _find() : null, busy: busy),
+      bottom: Main(step < 2 ? '다음' : extras.isEmpty ? '해당 없어요' : '보험 혜택 찾기', ready ? () => step < 2 ? _to(step + 1) : _find() : null, busy: busy),
       children: [KeyedSubtree(key: ValueKey(step), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Rise(0, child: Head(title)), for (final (i, e) in choices.entries.indexed) Rise(i + 1, child: Pick(e.value.$1, on(e.key), () => pick(e.key)))]))]));
   }
@@ -145,7 +145,7 @@ class _CoverResultState extends State<CoverResult> {
       bottom: Main(policies.isEmpty ? '내 보험 증권과 맞춰 보기' : '다른 증권도 맞춰 보기', () => openPolicy(context, body, id: widget.id, docs: widget.docs)),
       children: [
         Padding(padding: const EdgeInsets.symmetric(horizontal: 20), child: Head(
-          !started ? '${kinds(all.length)} 보장만\n먼저 확인하세요' : left.isEmpty ? '먼저 볼 보장이\n모두 있어요' : '${kinds(left.length)} 보장은\n아직 확인이 필요해요', note: '${situationText(me)} 기준')),
+          !started ? '${kinds(all.length)} 보험 혜택만\n먼저 확인하세요' : left.isEmpty ? '먼저 볼 보험 혜택이\n모두 있어요' : '${kinds(left.length)} 보험 혜택은\n아직 확인이 필요해요', note: '${situationText(me)} 기준')),
         for (final p in policies) ...[
           Go('${p['company'] ?? '보험 증권'}', () => go(context, PolicyView(p, widget.docs[p])), inset: 20,
             topic: p['example'] == true ? '예시 증권' : '올린 증권', note: ['보장 ${(p['holds'] as List).length}개', if (p['until'] != null) _live(p) ? '${p['until']}까지' : '${p['until']}에 끝난 증권이라 빼고 봤어요'].join(' · '))],
@@ -153,7 +153,7 @@ class _CoverResultState extends State<CoverResult> {
         if (started) ...[
           ...part(policies.any(_live) && !left.any((c) => _holds(c['key'], sure: false).isNotEmpty) ? '증권에서 찾지 못한 것' : '아직 확인하지 않은 것', left), if (left.isNotEmpty && kept.isNotEmpty) line, ...part('이미 있는 것', kept)]
         else ...[...part('새로 챙길 것', fresh), if (fresh.isNotEmpty) line, ...part('이미 있는지 먼저 볼 것', have)],
-        Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 0), child: Note('보장 종류만 알려 드려요. 보험사나 상품은 추천하지 않고, 금액이 충분한지도 판단하지 않아요.'))]);
+        Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 0), child: Note('보험 혜택의 종류만 알려 드려요. 보험사나 상품은 추천하지 않고, 금액이 충분한지도 판단하지 않아요.'))]);
   }
 }
 

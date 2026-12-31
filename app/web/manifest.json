@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#FFFFFF",
-  "description": "약관을 풀어 주고, 필요한 보장과 진짜 총액을 찾아 주는 앱",
+  "description": "약관을 풀어 주고, 필요한 보험 혜택과 진짜 총액을 찾아 주는 앱",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [
