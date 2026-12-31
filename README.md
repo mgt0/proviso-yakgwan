@@ -90,7 +90,12 @@ storeFile=D:/keys/proviso-upload.jks
 
 ### 아이폰
 
-Mac과 Xcode가 필요합니다(iOS 15 이상). Windows에서는 만들 수 없고, 아직 Mac에서 빌드해 보지 않았습니다.
+[iOS build](https://github.com/mgt0/proviso-yakgwan/actions/workflows/ios.yml)는 master에 앱이나 워크플로 변경이 올라오면 macOS에서 실행됩니다. GitHub에 로그인한 뒤 Run workflow로 직접 실행할 수도 있습니다. 성공한 작업의 Artifacts에서 14일 동안 내려받을 수 있습니다.
+
+- `proviso-unsigned` 안의 IPA는 서명 전 파일입니다. 아이폰에 바로 설치하거나 TestFlight에 올릴 수 없습니다.
+- `proviso-simulator` 안의 ZIP을 풀면 Mac의 iOS 시뮬레이터용 `Runner.app`이 나옵니다.
+
+TestFlight용으로 서명하려면 Mac과 Xcode에서 다음 순서로 진행합니다(iOS 15 이상).
 
 1. `open ios/Runner.xcworkspace` → Runner → Signing & Capabilities에서 Team을 고릅니다. 묶음 ID는 `kr.proviso.proviso`입니다.
 2. `flutter build ipa --dart-define-from-file=live.json`

@@ -1,0 +1,50 @@
+name: iOS build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'app/**'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [unsigned, simulator]
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get --enforce-lockfile
+      - name: Package unsigned iPhone build
+        if: matrix.target == 'unsigned'
+        run: |
+          flutter build ios --release --no-codesign --dart-define-from-file=live.json
+          mkdir Payload
+          ditto build/ios/iphoneos/Runner.app Payload/Runner.app
+          ditto -c -k --keepParent Payload proviso-unsigned.ipa
+      - name: Package simulator build
+        if: matrix.target == 'simulator'
+        run: |
+          flutter build ios --simulator --debug --dart-define-from-file=live.json
+          ditto -c -k --keepParent build/ios/iphonesimulator/Runner.app proviso-simulator.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: proviso-${{ matrix.target }}
+          path: app/proviso-${{ matrix.target }}.*
+          if-no-files-found: error
+          retention-days: 14
