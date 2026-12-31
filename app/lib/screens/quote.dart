@@ -33,7 +33,10 @@ class _QuoteFormState extends State<QuoteForm> with Busy {
     final items = [for (final i in got['items'] as List) Item(i as Json)];
     if (items.isEmpty) throw Problem('EMPTY', '부품표를 찾지 못했어요. 첫 줄에 품명과 수량이 있는지 확인해 주세요.');
     bool has(String k) => items.any((i) => i.text[k]!.isNotEmpty);
-    if (mounted) _start(Quote(has('material') || has('process') ? 'mechanical' : has('mpn') ? 'electronic' : 'goods', items: items));
+    if (!mounted) return;
+    final skipped = got['skipped'] as int? ?? 0;
+    if (skipped > 0) toast(context, '$skipped줄은 수량을 읽지 못했거나 500개를 넘어 뺐어요');
+    _start(Quote(has('material') || has('process') ? 'mechanical' : has('mpn') ? 'electronic' : 'goods', items: items));
   });
 
   @override

@@ -51,12 +51,12 @@ num withoutVat(num price) => (price / 1.1 * 100).round() / 100;
 class Refund {
   Refund(this.fee, this.percent, this.daily);
 
-  /// 약관에서 세 값을 모두 찾았을 때만 만든다.
+  /// 약관에서 세 값을 모두 찾았을 때만 만든다. 위약금을 모르는데 0%로 치면 돌려받을 돈이 부풀려진다.
   static Refund? of(Json facts) {
     num? value(String key) => (facts[key] as Map?)?['value'] as num?;
-    final fee = value('fee'), daily = value('daily');
-    if (fee == null || daily == null || fee <= 0 || daily <= 0) return null;
-    return Refund(fee, value('penalty') ?? 0, daily);
+    final fee = value('fee'), daily = value('daily'), penalty = value('penalty');
+    if (fee == null || daily == null || penalty == null || fee <= 0 || daily <= 0) return null;
+    return Refund(fee, penalty, daily);
   }
 
   final num fee, percent, daily;

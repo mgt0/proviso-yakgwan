@@ -54,8 +54,10 @@ class _EnterState extends State<Enter> with Busy {
     });
     if (mailError != null || passwordError != null) return;
     run(() async {
-      await session.enter(widget.fresh ? 'signup' : 'login', mail.text.trim(), password.text);
-      if (mounted) Navigator.popUntil(context, (r) => r.isFirst);
+      final left = await session.enter(widget.fresh ? 'signup' : 'login', mail.text.trim(), password.text);
+      if (!mounted) return;
+      if (left > 0) toast(context, '기록 $left개를 계정에 옮기지 못했어요. 앱을 끄면 사라져요');
+      Navigator.popUntil(context, (r) => r.isFirst);
     }, failed: (Problem e) => setState(() {
       wrong++;
       final aboutMail = {'EMAIL_TAKEN', 'EMAIL_BAD'}.contains(e.code);

@@ -24,6 +24,11 @@ void main() {
     final r = Refund(660000, 10, 10000);
     expect((r.after(0), r.after(30), r.after(60), r.zeroDay), (594000, 294000, 0, 60));
   });
+  test('위약금을 모르면 환불금을 계산하지 않는다', () {
+    Map<String, dynamic> facts(num? penalty) => {'fee': {'value': 660000}, 'daily': {'value': 10000}, 'penalty': penalty == null ? null : {'value': penalty}};
+    expect(Refund.of(facts(null)), isNull);
+    expect(Refund.of(facts(0))!.after(0), 660000);
+  });
   test('쇼핑몰 주소는 https이고 찾는 말이 그대로 들어간다', () {
     for (final url in [for (final s in shops.values) ...s.values]) {
       expect(url, startsWith('https://'));

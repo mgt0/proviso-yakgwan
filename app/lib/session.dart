@@ -12,8 +12,10 @@ import 'cloud.dart';
 final session = Session();
 
 class Session extends ChangeNotifier {
+  Session([this._given]);
+  final Account? _given; // 테스트에서만 넣는다
   final api = Api();
-  late final Account account = Cloud.ready ? Cloud() : api;
+  late final Account account = _given ?? (Cloud.ready ? Cloud() : api);
   final _box = const FlutterSecureStorage();
 
   String? email;
@@ -72,17 +74,32 @@ class Session extends ChangeNotifier {
   Future<void> load() async {
     try {
       email = (await account.get('me') as Json)['email'] as String;
-      records = (await account.get('records') as List).cast<Json>();
+      final kept = (await account.get('records') as List).cast<Json>();
+      records = [..._loose, ...kept];
     } on Problem {
       // LOGIN_REQUIRED는 onExpired가 처리한다. 연결 문제면 있던 것을 그대로 둔다
     }
     notifyListeners();
   }
 
-  Future<void> enter(String path, String mail, String password) async {
+  /// 로그인하기 전에 만들어 아직 계정에 없는 기록. 번호가 음수다.
+  List<Json> get _loose => records.where((r) => (r['id'] as int) < 0).toList();
+
+  /// 로그인하고, 그 전에 만든 기록을 계정으로 옮긴다. 옮기지 못한 개수를 돌려준다.
+  Future<int> enter(String path, String mail, String password) async {
     account.token = (await account.post(path, {'email': mail, 'password': password}) as Json)['token'] as String;
     await _store();
+    var left = 0;
+    for (final r in keep ? _loose.reversed : const <Json>[]) { // 오래된 것부터 하나씩. 번호가 저장한 때라 겹치면 안 된다
+      try {
+        await account.post('records', {'kind': r['kind'], 'title': r['title'], 'body': r['body']});
+        records = records.where((x) => x['id'] != r['id']).toList();
+      } on Problem {
+        left++;
+      }
+    }
     await load();
+    return left;
   }
 
   Future<void> leave() async {
@@ -125,6 +142,7 @@ class Session extends ChangeNotifier {
       return at;
     }
     final saved = (await account.post('records', {'id': ?(id != null && id > 0 ? id : null), 'kind': kind, 'title': name, 'body': body}) as Json)['id'] as int;
+    if (id != null && id < 0) records = records.where((r) => r['id'] != id).toList(); // 계정으로 옮겨 갔다
     await load();
     return saved;
   }
