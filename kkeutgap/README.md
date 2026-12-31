@@ -39,7 +39,7 @@ flutter build web --base-href /app/ --no-web-resources-cdn
 
 부품·물품 찾기에서 앱 안에 가격까지 나오는 곳은 LCSC(키 없음), Mouser, 11번가(키 필요)입니다. 나머지 쇼핑몰은 `app/lib/shops.dart`에 있는 검색 주소를 열어 줍니다.
 
-## 배포 (Firebase는 2026-12-31에 올림, Render는 아직)
+## Firebase와 Render 배포
 
 화면·로그인·기록은 Firebase, 이 폴더의 서버는 Render 무료에 둡니다. 명령은 저장소 맨 위에서 실행합니다. 이름 `proviso-yakgwan`이 이미 쓰이고 있으면 `.firebaserc`, `app/live.json`, `firebase.json`, `render.yaml`을 함께 바꿉니다.
 
@@ -47,7 +47,7 @@ flutter build web --base-href /app/ --no-web-resources-cdn
 2. `npx -y firebase-tools@16.0.1 projects:create proviso-yakgwan`
 3. `npx -y firebase-tools@16.0.1 apps:create web proviso` 다음 `npx -y firebase-tools@16.0.1 apps:sdkconfig WEB`. 나온 `apiKey`를 `app/live.json`의 `FIREBASE_KEY`에 적습니다. 이 값은 앱에 실려 공개되는 값이고, 기록은 `firestore.rules`가 지킵니다.
 4. `.\deploy.cmd`. 앱을 빌드해 `https://proviso-yakgwan.web.app`에 올리고 로그인 방법과 규칙을 적용합니다. 처음에는 Firestore를 `firebase.json`에 적힌 서울 리전에 만듭니다. Firestore API를 방금 켰다는 403이 나오면 1분 뒤 다시 실행합니다.
-5. Render에서 New → Blueprint로 이 GitHub 저장소를 골라 `GEMINI_API_KEY`를 적습니다.
+5. Render에서 New → Blueprint로 이 GitHub 저장소를 골라 `GEMINI_API_KEY`를 적습니다. 나중에 넣을 때는 서비스의 Environment에서 넣고 저장합니다. 자동 배포는 꺼 두었으니 코드를 바꾸면 Manual Deploy를 누릅니다.
 
 Render 무료는 15분 동안 접속이 없으면 꺼지고, 다시 켜지는 데 1분쯤 걸리며, 그때 하루 횟수가 0이 됩니다. 로그인과 기록은 Firebase에 있어 그대로입니다. 시연하기 전에 한 번 열어 둡니다. Firebase 로그인 정보는 미국에, 기록은 서울(`asia-northeast3`)에 저장됩니다.
 

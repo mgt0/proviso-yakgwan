@@ -6,7 +6,9 @@
 
 **사인하기 전에 약관을 쉬운 말로 풀어 주는 청년용 앱.** 약관을 조항마다 풀고, 상황에 맞는 보장 종류를 추리고, 견적서를 쓰고, 계약 비용을 끝까지 더해 비교합니다. 보험사나 상품을 추천하지 않고 법률 판단을 하지 않습니다.
 
-안드로이드 설치 파일(APK)은 [Releases](https://github.com/mgt0/proviso-yakgwan/releases)에 있습니다. 시험용 서명이라 설치할 때 출처를 알 수 없는 앱 경고가 뜹니다.
+[안드로이드 APK 다운로드](https://github.com/mgt0/proviso-yakgwan/releases/latest/download/proviso.apk) · [릴리스 안내](https://github.com/mgt0/proviso-yakgwan/releases/latest)
+
+시험용 서명으로 만든 앱입니다. 예시 문서로 사용하고 개인정보가 담긴 문서는 올리지 마세요.
 
 ## 주요 기능
 
@@ -98,7 +100,7 @@ Mac과 Xcode가 필요합니다(iOS 15 이상). Windows에서는 만들 수 없�
 
 - Google Play·Apple 개발자 계정(유료)
 - 공개된 개인정보처리방침 주소
-- 파이썬 서버 공개([순서](kkeutgap/README.md)). 그 전에는 예시와 문서 읽기가 되지 않습니다
+- 공개 서버에 `GEMINI_API_KEY` 넣기([순서](kkeutgap/README.md)). 키가 없으면 예시와 계산만 되고 AI로 문서 읽기와 코치는 되지 않습니다
 - Gemini를 유료로 바꾸고 동의 문구 수정. 무료 키는 개인정보가 든 문서를 보낼 수 없습니다
 
 ## 알려진 제약
