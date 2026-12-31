@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 기록은 주인만 읽고 쓴다. 적지 않은 자리는 모두 막힌다
+    match /users/{uid}/records/{id} {
+      allow read, delete: if mine(uid);
+      allow create, update: if mine(uid) && sound(request.resource.data);
+    }
+    function mine(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    // 형식과 길이는 app/lib/cloud.dart와 같다
+    function sound(r) {
+      return r.keys().hasAll(['kind', 'title', 'body', 'saved']) && r.keys().hasOnly(['kind', 'title', 'body', 'saved'])
+        && r.kind in ['terms', 'quote', 'cover', 'compare']
+        && r.title is string && r.title.size() > 0 && r.title.size() <= 100
+        && r.body is string && r.body.size() <= 262144
+        && r.saved is number;
+    }
+  }
+}

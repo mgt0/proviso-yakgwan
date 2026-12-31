@@ -1,0 +1,21 @@
+# Render Blueprint. 형식: https://render.com/docs/blueprint-spec
+# 무료(free)는 15분 동안 접속이 없으면 꺼지고 하루 횟수가 0이 된다. 계정과 기록은 Firebase에 있어 남는다.
+services:
+  - type: web
+    name: proviso-yakgwan # 주소가 된다. app/live.json과 firebase.json에도 적혀 있다
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: APP_ORIGIN
+        value: https://proviso-yakgwan.web.app,https://proviso-yakgwan.firebaseapp.com
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MOUSER_API_KEY
+        sync: false
+      - key: ELEVENST_API_KEY
+        sync: false
+      - key: CLIENT_IP_HEADER # Render 앞의 Cloudflare가 적는 진짜 주소
+        value: cf-connecting-ip

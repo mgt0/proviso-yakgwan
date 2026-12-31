@@ -1,0 +1,11 @@
+# 키와 계정이 이미지에 들어가지 않게 한다
+**/.env
+**/*.db
+**/*.db-journal
+.git
+**/__pycache__
+**/.*_cache
+**/.venv
+**/.dart_tool
+app/build
+kkeutgap/tests
