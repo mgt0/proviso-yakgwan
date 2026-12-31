@@ -7,6 +7,7 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from http.client import HTTPException
 from types import ModuleType
 from typing import Any
 
@@ -68,7 +69,7 @@ def answers() -> bool:
     """키와 모델 이름이 맞는지. 토큰을 쓰지 않는 조회다."""
     try:
         _send(MODEL, None, 10)
-    except (OSError, ValueError):
+    except (OSError, ValueError, HTTPException):
         return False
     return True
 
@@ -108,7 +109,7 @@ def ask(system: str, contents: list[Any], schema: type[pydantic.BaseModel]) -> t
         first = (answer.get("candidates") or [{}])[0]
         if first.get("finishReason") != "STOP":  # 잘림, 거절
             continue
-        text = "".join(p.get("text", "") for p in first["content"].get("parts", []) if not p.get("thought"))
+        text = "".join(p.get("text", "") for p in (first.get("content") or {}).get("parts", []) if not p.get("thought"))
         try:
             found = schema.model_validate_json(text)
         except pydantic.ValidationError:
@@ -134,6 +135,8 @@ def _answer(body: dict[str, Any], end: float) -> dict[str, Any]:
                 break
         except TimeoutError:
             code = "AI_TIMEOUT"
+        except HTTPException:  # 답을 받다가 끊김
+            code = "AI_BUSY"
         except (OSError, ValueError) as e:  # 연결 실패, 키 없음
             code = "AI_TIMEOUT" if isinstance(getattr(e, "reason", None), TimeoutError) else "AI_OFF"
             if code == "AI_OFF":

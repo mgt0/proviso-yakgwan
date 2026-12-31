@@ -10,6 +10,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from pydantic import BaseModel, Field
 
+from pipeline.check import read_count
 from pipeline.read import Page
 
 Form = Literal["electronic", "mechanical", "goods"]
@@ -77,6 +78,9 @@ NAMES = {
     "note": r"비고|메모|note|notes|remark",
 }
 
+TOTAL = re.compile(r"(?i)합계|소계|총계|총액|공급가액|부가세|부가가치세|(sub|grand)?total|vat")
+MAX_ITEMS = 500
+
 
 class Item(BaseModel):
     ref: Text = ""
@@ -97,7 +101,7 @@ class Item(BaseModel):
 class Sheet(BaseModel):
     form: Form
     title: Text = ""
-    items: list[Item] = Field(min_length=1, max_length=500)
+    items: list[Item] = Field(min_length=1, max_length=MAX_ITEMS)
 
 
 def workbook(sheet: Sheet) -> bytes:
@@ -155,15 +159,16 @@ def _put(ws: Any, r: int, c: int, value: Any) -> Any:
     return cell
 
 
-def parse(pages: list[Page]) -> list[dict[str, Any]]:
-    """칸 이름 줄을 찾아 그 아래를 부품으로 읽는다. 못 찾으면 빈 목록."""
+def parse(pages: list[Page]) -> tuple[list[dict[str, Any]], int]:
+    """칸 이름 줄을 찾아 그 아래를 부품으로 읽는다. (부품, 수량을 못 읽었거나 넘쳐서 뺀 줄 수)"""
     for page in pages:
         for i, row in enumerate(page.rows):
             heads = _heads(row)
             if "qty" in heads.values() and {"name", "mpn"} & set(heads.values()):
-                items = [_item(line, heads) for line in page.rows[i + 1 :]]
-                return [x.model_dump() for x in items if x][:500]
-    return []
+                lines = [got for line in page.rows[i + 1 :] if (got := _named(line, heads))]
+                items = [x.model_dump() for x in map(_item, lines) if x][:MAX_ITEMS]
+                return items, len(lines) - len(items)
+    return [], 0
 
 
 def _heads(row: list[dict[str, str]]) -> dict[str, str]:
@@ -176,12 +181,18 @@ def _heads(row: list[dict[str, str]]) -> dict[str, str]:
     return out
 
 
-def _item(line: list[dict[str, str]], heads: dict[str, str]) -> Item | None:
+def _named(line: list[dict[str, str]], heads: dict[str, str]) -> dict[str, str] | None:
+    """품명이나 품번이 있는 줄. 합계 줄, 빈 줄, 설명 줄은 None."""
     got = {heads[col]: c["text"][:2000] for c in line if (col := re.sub(r"\d", "", c["cell"])) in heads}
-    qty, price = _number(got.pop("qty", "")), _number(got.pop("price", ""))
-    if not qty or qty < 1 or qty != int(qty) or qty > 10_000_000 or not (got.get("name") or got.get("mpn")):
-        return None  # 합계 줄, 빈 줄, 설명 줄
-    got["name"] = got.get("name") or got["mpn"]
+    name = got["name"] = got.get("name") or got.get("mpn", "")
+    return got if name and not TOTAL.fullmatch(re.sub(r"\s", "", name)) else None
+
+
+def _item(got: dict[str, str]) -> Item | None:
+    many, price = got.pop("qty", ""), _number(got.pop("price", ""))
+    qty = _number(many) or read_count(many)  # "3.0", "10개"
+    if not qty or qty < 1 or qty != int(qty) or qty > 10_000_000:
+        return None
     got = {k: v if k == "link" else v[:300] for k, v in got.items()}
     if not re.fullmatch(r"https://\S+", got.get("link", "")):
         got.pop("link", None)

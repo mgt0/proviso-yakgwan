@@ -24,7 +24,7 @@ from pipeline.read import read
         ("185", "thousand_won", 185_000),
         ("38만 5천원", "thousand_won", 385_000),
         ("무료", "won", 0),
-        ("-50,000", "won", 50_000),
+        ("-50,000", "won", None),
         ("별도 문의", "won", None),
         ("삼백십만원정", "won", None),
         ("", "won", None),
@@ -106,6 +106,22 @@ def test_nothing_personal_is_left_alone(text):
     assert find(chars(text), 1) == []
 
 
+@pytest.mark.parametrize(
+    "secret",
+    ["9812311234567", "981231-1234567", "+82 10-1234-5678", "010 - 1234 - 5678", "0507-1234-5678", "5123456789012345"],
+)
+def test_personal_numbers_without_usual_marks_are_found(secret):
+    assert find(chars(f"가 {secret} 나"), 1)
+
+
+def test_every_cell_of_a_split_value_is_hidden():
+    """엑셀에서 전화번호가 세 칸에 나뉘어 있으면 세 칸을 모두 가린다."""
+    split = [("010", "B1"), ("1234", "C1"), ("5678", "D1")]
+    cells = [(c, at) for text, at in split for c in [*text, "\t"]]
+    cells = [(c, None if c == "\t" else at) for c, at in cells]
+    assert {m["cell"] for m in find(cells, 1)} == {"B1", "C1", "D1"}
+
+
 # 예시 문서로 보는 대조와 검산
 
 
@@ -136,6 +152,16 @@ def test_wrong_number_is_not_matched(raw):
     wrong["shipping"]["amount"]["raw"] = raw
     values, _ = judged(domain, wrong, pages)
     assert values["shipping"]["amount"]["status"] == "check"
+
+
+def test_only_a_discount_may_be_written_with_a_minus():
+    """할인 칸의 "-50,000"은 5만 원 할인이다. 다른 칸의 음수는 더하지 않고 사람에게 넘긴다."""
+    domain, answer, pages = load("P1")
+    minus = {"raw": "-50,000", "quote": "할인 -50,000", "page": 1}
+    changed = copy.deepcopy(answer)
+    changed["discount"] = changed["items"][0]["amount"] = minus
+    values, _ = judged(domain, changed, pages)
+    assert (values["discount"]["value"], values["items"][0]["amount"]["value"]) == (50_000, None)
 
 
 def test_invented_quote_is_not_matched():

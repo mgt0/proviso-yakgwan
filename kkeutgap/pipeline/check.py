@@ -35,12 +35,12 @@ MAX_TEXT = 1000
 
 
 def read_won(raw: str, unit: str = "won") -> int | None:
-    s = re.sub(r"[,\s₩원]", "", unicodedata.normalize("NFKC", raw)).lstrip("-△▲")
+    s = re.sub(r"[,\s₩원]", "", unicodedata.normalize("NFKC", raw))
     if re.fullmatch(r"없음|무료|무상|면제", s):
         return 0
     m = MONEY.fullmatch(s)
     if not s or not m:
-        return None  # "별도 문의", "삼백십만원정"은 사람에게 넘김
+        return None  # "별도 문의", "삼백십만원정", "-50,000"은 사람에게 넘김
     eok, man, cheon, rest = m.groups()
     if eok or man or cheon:
         return round(float(eok or 0) * 10**8 + float(man or 0) * 10**4 + float(cheon or 0) * 10**3 + int(rest or 0))
@@ -149,7 +149,7 @@ class _Check:
             if f"{name}_quote" in names:
                 out[name] = self.choice(value, getattr(node, f"{name}_quote"))
             else:
-                marks = [m for m in info.metadata if m in READ]
+                marks = [m for m in info.metadata if m in READ or m == "discount"]
                 out[name] = self.convert(value, marks[0] if marks else kind)
         if "state" in names and "amount" in names:
             self.state(node, out)
@@ -196,6 +196,8 @@ class _Check:
             value = READ[kind](raw)
         else:  # 표는 천원 단위여도 "110,000원"이라고 적힌 값은 원이다
             spelled = "원" in raw or re.search(re.escape(raw.strip()) + r"\s*원", quote)
+            if kind == "discount":  # 깎는 금액은 "-50,000", "▲50,000"처럼 적기도 한다
+                raw = raw.lstrip("-−－△▲₩ ")
             value = read_won(raw, "won" if spelled else self.unit)
         return None if isinstance(value, (int, float)) and value > 10**12 else value
 
@@ -209,7 +211,7 @@ class _Check:
         out = self.cell(value, found.raw, found.quote, found.page, "check")
         if spot and LABEL.search(quote) and numbers(quote, found.raw):
             in_range = kind != "months" or value is not None and 1 <= value <= MAX_TERM
-            if value is not None and in_range and not (kind == "won" and self.unit_doubt):
+            if value is not None and in_range and not (kind in ("won", "discount") and self.unit_doubt):
                 out["status"] = "matched"
             return out | self.place(spot, found.raw)
         text = self.texts.get(found.page or 0, "")

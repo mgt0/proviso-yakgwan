@@ -6,7 +6,7 @@ import json
 import logging
 import threading
 import time
-from collections import deque
+from collections import Counter, deque
 from functools import cache
 from types import ModuleType
 from typing import Annotated, Any, Literal
@@ -186,13 +186,19 @@ def _too_long(request: Request) -> JSONResponse | None:
 
 _lock = threading.Lock()
 _recent: deque[tuple[float, str]] = deque(maxlen=10_000)
+# ponytail: 다시 켜면 0부터 센다. 전체 한도는 DB에 남으므로 비용은 넘지 않는다
+_used: Counter[tuple[datetime.date, str]] = Counter()
+
+
+def _who(request: Request) -> str:
+    """보낸 사람의 주소. 보낸 사람이 지어낼 수 있는 X-Forwarded-For는 믿지 않는다."""
+    forwarded = request.headers.get(CLIENT_IP_HEADER, "").strip() if CLIENT_IP_HEADER else ""
+    return forwarded or (request.client.host if request.client else "")
 
 
 def _slow_down(request: Request) -> None:
-    """한 사람이 1분에 보내는 파일 수를 막는다. 보낸 사람이 지어낼 수 있는 X-Forwarded-For는 믿지 않는다."""
-    forwarded = request.headers.get(CLIENT_IP_HEADER, "").strip() if CLIENT_IP_HEADER else ""
-    who = forwarded or (request.client.host if request.client else "")
-    now = time.monotonic()
+    """한 사람이 1분에 보내는 파일 수를 막는다."""
+    who, now = _who(request), time.monotonic()
     with _lock:
         while _recent and _recent[0][0] < now - 60:
             _recent.popleft()
@@ -201,10 +207,16 @@ def _slow_down(request: Request) -> None:
         _recent.append((now, who))
 
 
-def _spend() -> None:
-    """하루에 AI를 부르는 횟수를 센다."""
-    if not accounts.spend(datetime.datetime.now(KST).date(), DAILY_LIMIT):
-        raise Problem("DAILY_LIMIT")
+def _spend(request: Request) -> None:
+    """하루에 AI를 부르는 횟수를 센다. 한 사람이 절반 넘게 쓰지 못한다."""
+    day = datetime.datetime.now(KST).date()
+    me = (day, _who(request))
+    with _lock:
+        for old in [k for k in _used if k[0] != day]:
+            del _used[old]
+        if _used[me] >= (DAILY_LIMIT + 1) // 2 or not accounts.spend(day, DAILY_LIMIT):
+            raise Problem("DAILY_LIMIT")
+        _used[me] += 1
 
 
 # 견적 비교
@@ -297,7 +309,7 @@ def extract_file(
         raise Problem("AI_OFF")
     _slow_down(request)
     _, pages = read(file.file.read(), areas)
-    _spend()
+    _spend(request)
     found, usage = extract(pages, chosen)
     log.info("/api/extract %s in=%s out=%s", domain, usage.input_tokens, usage.output_tokens)
     try:
@@ -364,7 +376,7 @@ def explain_terms(
     areas = MASKS.validate_json(masks)
     _may_ask(request, consent)
     _, pages = read(file.file.read(), areas)
-    _spend()
+    _spend(request)
     found, usage = terms.explain(pages)
     log.info("/api/terms in=%s out=%s", usage.input_tokens, usage.output_tokens)
     if not found["clauses"]:
@@ -382,7 +394,7 @@ def explain_policy(
     areas = MASKS.validate_json(masks)
     _may_ask(request, consent)
     _, pages = read(file.file.read(), areas)
-    _spend()
+    _spend(request)
     found, usage = policy.explain(pages)
     log.info("/api/policy in=%s out=%s", usage.input_tokens, usage.output_tokens)
     if not found["holds"]:
@@ -424,12 +436,12 @@ def sample_terms() -> dict[str, Any]:
 
 class Said(BaseModel):
     role: Literal["user", "assistant"]
-    text: str = Field(min_length=1, max_length=2000)
+    text: str = Field(min_length=1, max_length=terms.MAX_SAID)
 
 
 class Proof(BaseModel):
-    article: str | None = Field(None, max_length=60)
-    quote: str = Field(max_length=2000)
+    article: str | None = Field(None, max_length=terms.MAX_ARTICLE)
+    quote: str = Field(max_length=terms.MAX_SAID)
     page: int
 
 
@@ -444,7 +456,7 @@ def coach(request: Request, ask: Question) -> dict[str, Any]:
     if ask.talk[-1].role != "user" or ask.talk[0].role != "user":
         raise Problem("BAD_REQUEST", "talk")
     _may_ask(request, ask.consent)
-    _spend()
+    _spend(request)
     talk = [{"role": t.role, "text": terms.clean(t.text) if t.role == "user" else t.text} for t in ask.talk]
     answer, usage = terms.coach([c.model_dump() for c in ask.clauses], talk)
     log.info("/api/coach in=%s out=%s", usage.input_tokens, usage.output_tokens)
@@ -495,10 +507,10 @@ def bom_file(sheet: bom.Sheet) -> Response:
 @app.post("/api/bom/read")
 def bom_read(request: Request, file: Annotated[UploadFile, File()]) -> dict[str, Any]:
     _slow_down(request)
-    items = bom.parse(read(file.file.read())[1])
+    items, skipped = bom.parse(read(file.file.read())[1])
     if not items:
         raise Problem("BOM_UNKNOWN")
-    return {"items": items}
+    return {"items": items, "skipped": skipped}
 
 
 # 계정과 기록. 공개한 앱은 Firebase가 맡으므로(app/lib/cloud.dart) 열지 않는다

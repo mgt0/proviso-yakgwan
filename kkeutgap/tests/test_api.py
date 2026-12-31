@@ -3,6 +3,7 @@
 import io
 import json
 import urllib.error
+from http.client import IncompleteRead
 
 import accounts
 import app as server
@@ -28,6 +29,8 @@ class FakeAI:
         self.models.append(model)
         if self.errors:
             raise self.errors.pop(0)
+        if self.text is None:  # 끝났다면서 내용이 없는 답
+            return {"candidates": [{"finishReason": self.stop}]}
         return {
             "candidates": [{"finishReason": self.stop, "content": {"role": "model", "parts": [{"text": self.text}]}}],
             "usageMetadata": {"promptTokenCount": 7000, "candidatesTokenCount": 900},
@@ -119,6 +122,8 @@ def test_extract_needs_consent_and_key(client, ai, monkeypatch):
         ({"stop": "MAX_TOKENS", "text": '{"ven'}, (502, "AI_OUTPUT")),
         ({"stop": "SAFETY", "text": ""}, (502, "AI_OUTPUT")),
         ({"text": "{}"}, (502, "AI_OUTPUT")),
+        ({"text": None}, (502, "AI_OUTPUT")),
+        ({"errors": [IncompleteRead(b""), IncompleteRead(b"")]}, (503, "AI_BUSY")),
     ],
 )
 def test_ai_failures(client, ai, change, want):
@@ -153,6 +158,19 @@ def test_limits(client, ai, monkeypatch):
     assert ai.sent == []
     codes = [send(client, "/api/prepare").status_code for _ in range(config.PER_MINUTE)]
     assert codes[-1] == 429
+
+
+def test_one_person_cannot_use_up_the_day(client, ai, monkeypatch):
+    server._used.clear()
+    monkeypatch.setattr(server, "CLIENT_IP_HEADER", "x-real")
+    monkeypatch.setattr(server, "DAILY_LIMIT", 4)
+
+    def ask(who):
+        data = {"domain": "purchase", "masks": "[]", "consent": "true"}
+        files = {"file": ("a.pdf", P1)}
+        return client.post("/api/extract", files=files, data=data, headers={"x-real": who}).status_code
+
+    assert [ask("가".encode()), ask("가".encode()), ask("가".encode()), ask("나".encode())] == [200, 200, 429, 200]
 
 
 def test_bad_requests(client):

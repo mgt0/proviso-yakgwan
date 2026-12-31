@@ -102,6 +102,9 @@ def explain(pages: list[Page]) -> tuple[dict[str, Any], Usage]:
     return check(found, pages), usage
 
 
+MAX_ARTICLE, MAX_SAID = 60, 2000  # 코치에게 다시 보낼 때 받는 길이
+
+
 def check(found: Terms, pages: list[Page]) -> dict[str, Any]:
     """문장을 원문에서 찾은 조항만 "matched", 글자가 없는 쪽(사진)에서 옮긴 조항은 "photo".
 
@@ -113,7 +116,8 @@ def check(found: Terms, pages: list[Page]) -> dict[str, Any]:
         place = _place(c.quote, c.page, by_number)
         photo = c.page in by_number and not by_number[c.page].has_text
         status = "matched" if place else "photo" if photo else "check"
-        clauses.append({**c.model_dump(), "status": status, **(place or {})})
+        cut = {"article": c.article and c.article[:MAX_ARTICLE], "quote": c.quote[:MAX_SAID]}  # 찾은 뒤에 자른다
+        clauses.append({**c.model_dump(), **cut, "status": status, **(place or {})})
     facts = {name: _fact(name, getattr(found, name), by_number) for name in READ}
     return {"company": found.company, "clauses": clauses, "facts": facts}
 
@@ -149,7 +153,7 @@ def answered(found: Answer, clauses: list[dict[str, Any]]) -> dict[str, Any]:
     known = found.known and cited is not None  # 근거 조항을 대지 못한 답은 아는 것으로 치지 않는다
     source = {k: cited[k] for k in ("article", "quote", "page")} if cited and known else None
     steps = [s.model_dump() for s in found.steps] if known else []
-    return {"known": known, "answer": found.answer, "steps": steps, "source": source}
+    return {"known": known, "answer": found.answer[:MAX_SAID], "steps": steps, "source": source}
 
 
 def coach(clauses: list[dict[str, Any]], talk: list[dict[str, str]]) -> tuple[dict[str, Any], Usage]:

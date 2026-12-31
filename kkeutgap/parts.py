@@ -16,6 +16,7 @@ import urllib.request
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
+from http.client import HTTPException
 from typing import Any, Literal
 from xml.etree import ElementTree
 
@@ -113,7 +114,7 @@ def _search(word: str, name: str, day: datetime.date) -> list[dict[str, Any]]:
             return _lcsc(word)
         ask: Callable[[str, str], list[dict[str, Any]]] = _mouser if name == "Mouser" else _eleven
         return ask(word, os.environ[KEYS["electronic" if name == "Mouser" else "goods"]])
-    except (OSError, ValueError, KeyError, TypeError, AttributeError, ElementTree.ParseError):
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, ElementTree.ParseError, HTTPException):
         # 원래 오류에는 키가 든 주소가 있을 수 있어 이어 붙이지 않는다
         raise PartsError("PARTS_BUSY") from None
 
@@ -127,7 +128,7 @@ def _rate(money: str, day: datetime.date) -> dict[str, Any]:
             won = float(data["rates"]["KRW"])
             if won > 0:
                 return {"won": won, "day": data.get("date") or data["time_last_update_utc"][5:16]}
-        except (OSError, ValueError, KeyError, TypeError):
+        except (OSError, ValueError, KeyError, TypeError, HTTPException):
             continue
     raise PartsError("PARTS_BUSY")
 

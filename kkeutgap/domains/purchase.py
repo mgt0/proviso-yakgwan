@@ -36,7 +36,7 @@ class PurchaseQuote(BaseModel):
     vendor: str | None
     money_unit: Unit
     items: list[QuoteItem]
-    discount: Found
+    discount: Annotated[Found, "discount"]
     stated_total: Found  # 문서에 가장 크게 적힌 합계
     vat: Vat
     vat_quote: str | None  # 부가세를 판단한 문구

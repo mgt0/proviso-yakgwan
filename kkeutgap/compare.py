@@ -189,7 +189,10 @@ def _over_time(domain: ModuleType, vendors: dict[str, Any], terms: dict[str, int
     limit = min(terms.values())
     table = [_totals(domain, vendors, opt.model_copy(update={"months": m})) for m in range(1, max(terms.values()) + 1)]
     _require(table[limit - 1])
-    monthly = {name: [t[name].known if t[name].fixed else None for t in table[:n]] for name, n in terms.items()}
+    monthly = {  # 약정을 모르는 업체도 빠뜨리지 않는다. 그래프와 표가 업체 이름으로 찾는다
+        name: [t[name].known if name in terms and t[name].fixed else None for t in table[: terms.get(name, limit)]]
+        for name in vendors
+    }
     whole = {name: [v for v in values if v is not None] for name, values in monthly.items() if None not in values}
     notes: list[str] = []
     flips: list[int] = []

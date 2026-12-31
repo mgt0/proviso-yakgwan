@@ -55,6 +55,14 @@ def test_different_terms_use_the_shorter_one():
     assert len(r["by_month"]) == 48
 
 
+def test_vendor_without_a_term_still_has_a_line():
+    """약정을 모르는 업체도 그래프 자료에 있어야 화면이 멈추지 않는다."""
+    unknown = make("subscription", **{**SUBSCRIPTION, "term": cell(None)})
+    r = run("subscription", named(unknown, "가"), named(make("subscription", **SUBSCRIPTION), "나"))
+    assert list(r["monthly"]) == r["vendors"]
+    assert r["monthly"]["가"] == [None] * 60
+
+
 def flat(amount, *unknown):
     return Total(lines=[("금액", amount)], unknown=list(unknown))
 

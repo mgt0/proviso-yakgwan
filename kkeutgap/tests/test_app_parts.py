@@ -112,6 +112,21 @@ def test_coach_answer_without_clause_is_not_known():
     }
 
 
+def test_long_answers_fit_the_next_question():
+    """AI가 길게 적어도 그 조항과 답을 다음 질문에 그대로 실어 보낼 수 있다."""
+    clause = {"topic": "t", "title": "t", "easy": "e", "first": True, "ask": None, "page": 1}
+    blank = {"raw": None, "quote": None, "page": None}
+    long = {**clause, "article": "가" * 100, "quote": "가" * 3000}
+    found = terms.Terms.model_validate({"company": None, "clauses": [long], **dict.fromkeys(terms.READ, blank)})
+    got = terms.check(found, [read.Page(1, 1, 1, [("가", None)] * 3000, True)])["clauses"][0]
+    assert got["status"] == "matched"
+    server.Proof.model_validate({k: got[k] for k in ("article", "quote", "page")})
+    found.clauses[0].article = None  # 번호가 없는 약관
+    assert terms.check(found, [read.Page(1, 1, 1, [], True)])["clauses"][0]["article"] is None
+    answer = terms.answered(terms.Answer(known=False, answer="가" * 3000, steps=[], clause=None), [])["answer"]
+    server.Said(role="assistant", text=answer)
+
+
 def test_question_hides_contacts_but_keeps_words():
     assert terms.clean("담당자에게 뭐라고 해요?") == "담당자에게 뭐라고 해요?"
     hidden = terms.clean("이름: 홍길동\n010-1234-5678 a@b.co")
@@ -197,6 +212,17 @@ def test_bom_file_keeps_links_and_reads_back(client, form):
     ]
     bad = {"form": form, "items": [{"name": "가", "link": "javascript:alert(1)"}]}
     assert code(client.post("/api/bom", json=bad)) == (422, "BAD_REQUEST")
+
+
+def test_bom_rows_left_out_are_counted(client):
+    book = openpyxl.Workbook()
+    for row in [("품명", "수량"), ("가", "10개"), ("나", "10 EA"), ("다", "적당히"), ("합계", 20), *[("라", 1)] * 500]:
+        book.active.append(row)
+    out = io.BytesIO()
+    book.save(out)
+    got = client.post("/api/bom/read", files={"file": ("b.xlsx", out.getvalue())}).json()
+    assert [i["qty"] for i in got["items"][:3]] == [10, 10, 1]
+    assert (len(got["items"]), got["skipped"]) == (500, 3)
 
 
 def test_unknown_price_is_not_zero():
