@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 로고. 좌표는 app/lib/ui.dart의 _Logo와 같다. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:scaleX="1.1" android:scaleY="1.1" android:translateX="26.8" android:translateY="27.9">
+        <path android:pathData="M11,44 L11,7 L27,7 A11.5,11.5 0 0 1 27,30" android:strokeWidth="7" android:strokeColor="#FFFFFF"/>
+        <path android:pathData="M27,30 L19,30" android:strokeWidth="7" android:strokeColor="#FF8A3D"/>
+    </group>
+</vector>
