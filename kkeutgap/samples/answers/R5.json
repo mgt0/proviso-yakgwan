@@ -1,0 +1,66 @@
+{
+ "domain": "rental",
+ "answer": {
+  "vendor": "마중렌트",
+  "car": "중형 세단 2.0",
+  "money_unit": "won",
+  "term": {
+   "raw": "48개월",
+   "quote": "계약 기간 48개월",
+   "page": 1
+  },
+  "prepaid": {
+   "raw": "0원",
+   "quote": "선납금 0원",
+   "page": 1
+  },
+  "deposit": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "monthly_after_prepaid": "unknown",
+  "monthly_after_prepaid_quote": null,
+  "annual_km": {
+   "raw": "2만km",
+   "quote": "약정 주행거리 연 2만km",
+   "page": 1
+  },
+  "over_km_fee": {
+   "raw": "220원",
+   "quote": "초과 주행료 1km당 220원",
+   "page": 1
+  },
+  "penalty": [
+   {
+    "from_month": 1,
+    "to_month": 24,
+    "value": {
+     "raw": "30%",
+     "quote": "24개월 이내 30%",
+     "page": 1
+    }
+   },
+   {
+    "from_month": 25,
+    "to_month": 48,
+    "value": {
+     "raw": "20%",
+     "quote": "25개월부터 20%",
+     "page": 1
+    }
+   }
+  ],
+  "buyout": {
+   "raw": "12,500,000원",
+   "quote": "만기 인수 가격 12,500,000원",
+   "page": 1
+  },
+  "includes": [],
+  "monthly": {
+   "raw": "535,000원",
+   "quote": "월 렌트료 535,000원",
+   "page": 1
+  }
+ }
+}

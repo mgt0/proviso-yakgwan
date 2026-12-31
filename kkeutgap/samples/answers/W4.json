@@ -1,0 +1,66 @@
+{
+ "domain": "wedding",
+ "answer": {
+  "vendor": "라 스튜디오",
+  "money_unit": "won",
+  "package_price": {
+   "raw": "3,200,000원",
+   "quote": "박람회 할인가 3,200,000원 (VAT 포함)",
+   "page": 1
+  },
+  "vat": "included",
+  "vat_quote": "박람회 할인가 3,200,000원 (VAT 포함)",
+  "items": [
+   {
+    "key": "photo_files",
+    "label": "원본 파일",
+    "state": "separate",
+    "amount": {
+     "raw": "330,000원",
+     "quote": "원본 파일 400,000원 330,000원",
+     "page": 1
+    }
+   },
+   {
+    "key": "dress_fitting",
+    "label": "드레스 피팅비",
+    "state": "included",
+    "amount": {
+     "raw": "무료",
+     "quote": "드레스 피팅비 50,000원 무료",
+     "page": 1
+    }
+   },
+   {
+    "key": "early_start",
+    "label": "얼리 스타트",
+    "state": "separate",
+    "amount": {
+     "raw": "66,000원",
+     "quote": "얼리 스타트 66,000원 66,000원",
+     "page": 1
+    }
+   },
+   {
+    "key": "helper",
+    "label": "헬퍼비",
+    "state": "separate",
+    "amount": {
+     "raw": "220,000원",
+     "quote": "헬퍼비 250,000원 220,000원",
+     "page": 1
+    }
+   },
+   {
+    "key": "album",
+    "label": "앨범",
+    "state": "included",
+    "amount": {
+     "raw": "무료",
+     "quote": "앨범 300,000원 무료",
+     "page": 1
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "domain": "rental",
+ "answer": {
+  "vendor": "나루렌트",
+  "car": "중형 세단 2.0",
+  "money_unit": "won",
+  "term": {
+   "raw": "48개월",
+   "quote": "계약 기간 48개월",
+   "page": 1
+  },
+  "prepaid": {
+   "raw": "3,600,000원",
+   "quote": "선납금 3,600,000원",
+   "page": 1
+  },
+  "deposit": {
+   "raw": "없음",
+   "quote": "보증금 없음",
+   "page": 1
+  },
+  "monthly_after_prepaid": "yes",
+  "monthly_after_prepaid_quote": "월 렌트료 455,000원 (선납금을 뺀 금액)",
+  "annual_km": {
+   "raw": "무제한",
+   "quote": "약정 주행거리 무제한",
+   "page": 1
+  },
+  "over_km_fee": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "penalty": [
+   {
+    "from_month": 1,
+    "to_month": 48,
+    "value": {
+     "raw": "20%",
+     "quote": "중도 해지 시 남은 기간 렌트료의 20%를 수수료로 냅니다.",
+     "page": 1
+    }
+   }
+  ],
+  "buyout": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "includes": [
+   "보험",
+   "자동차세",
+   "정비"
+  ],
+  "monthly": {
+   "raw": "455,000원",
+   "quote": "월 렌트료 455,000원 (선납금을 뺀 금액)",
+   "page": 1
+  }
+ }
+}

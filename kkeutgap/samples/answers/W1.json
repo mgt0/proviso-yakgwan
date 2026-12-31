@@ -1,0 +1,66 @@
+{
+ "domain": "wedding",
+ "answer": {
+  "vendor": "가 스튜디오",
+  "money_unit": "won",
+  "package_price": {
+   "raw": "2,900,000원",
+   "quote": "패키지 기본가 2,900,000원 (부가세 포함)",
+   "page": 1
+  },
+  "vat": "included",
+  "vat_quote": "패키지 기본가 2,900,000원 (부가세 포함)",
+  "items": [
+   {
+    "key": "photo_files",
+    "label": "원본 파일 구매",
+    "state": "separate",
+    "amount": {
+     "raw": "380,000원",
+     "quote": "원본 파일 구매 380,000원",
+     "page": 1
+    }
+   },
+   {
+    "key": "dress_fitting",
+    "label": "드레스 피팅비",
+    "state": "separate",
+    "amount": {
+     "raw": "50,000원",
+     "quote": "드레스 피팅비 50,000원",
+     "page": 1
+    }
+   },
+   {
+    "key": "early_start",
+    "label": "얼리 스타트",
+    "state": "separate",
+    "amount": {
+     "raw": "70,000원",
+     "quote": "얼리 스타트(오전 6시 이전) 70,000원",
+     "page": 1
+    }
+   },
+   {
+    "key": "helper",
+    "label": "헬퍼비",
+    "state": "separate",
+    "amount": {
+     "raw": "250,000원",
+     "quote": "헬퍼비 250,000원",
+     "page": 1
+    }
+   },
+   {
+    "key": "album",
+    "label": "앨범 20쪽",
+    "state": "included",
+    "amount": {
+     "raw": null,
+     "quote": "앨범 20쪽 포함",
+     "page": 1
+    }
+   }
+  ]
+ }
+}

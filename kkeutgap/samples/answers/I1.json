@@ -1,0 +1,43 @@
+{
+ "answer": {
+  "company": "새봄손해보험",
+  "until": "2044-04-01",
+  "holds": [
+   {
+    "name": "상해사망",
+    "amount": "1억원",
+    "key": null,
+    "quote": "상해사망 1억원",
+    "page": 1
+   },
+   {
+    "name": "골절진단비",
+    "amount": "30만원",
+    "key": null,
+    "quote": "골절진단비 30만원",
+    "page": 1
+   },
+   {
+    "name": "질병입원 실손의료비",
+    "amount": "5,000만원",
+    "key": "medical",
+    "quote": "질병입원 실손의료비 5,000만원",
+    "page": 1
+   },
+   {
+    "name": "질병통원 실손의료비",
+    "amount": "20만원",
+    "key": "medical",
+    "quote": "질병통원 실손의료비 20만원",
+    "page": 1
+   },
+   {
+    "name": "일상생활 배상책임",
+    "amount": "1억원",
+    "key": "liability",
+    "quote": "일상생활 배상책임 1억원",
+    "page": 1
+   }
+  ]
+ }
+}

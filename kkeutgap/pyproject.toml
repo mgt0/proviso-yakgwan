@@ -1,0 +1,19 @@
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B", "BLE", "C901", "ANN001", "ANN201", "S"]
+ignore = ["S603", "S607"]  # 고정 인자 subprocess까지 막는다. shell=True(S602)는 잡는다
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN", "E402", "S101"]
+"samples/*" = ["S311"]  # 가상 문서의 얼룩 무늬에 쓰는 난수. 보안과 관계없다
+
+[tool.mypy]
+files = ["accounts.py", "app.py", "bom.py", "compare.py", "config.py", "cover.py", "export.py", "keys.py", "parts.py", "domains", "pipeline", "samples"]
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

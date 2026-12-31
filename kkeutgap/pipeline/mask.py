@@ -1,0 +1,97 @@
+"""개인정보를 찾고 가린다. 글자는 [가림]으로 바꾸고 그림에는 검은 칸을 칠한다."""
+
+import re
+from collections.abc import Sequence
+from typing import Any
+
+from PIL import Image, ImageDraw
+from pydantic import BaseModel, Field, FiniteFloat
+
+from config import MAX_PAGES
+
+HIDDEN = "[가림]"
+PLATE = "가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주바사아자배하허호국합육해공"
+PII = {
+    "주민등록번호": r"(?<!\d)\d{6}\s*-\s*[1-8]\d{6}(?!\d)",
+    "전화번호": r"(?<![\d,.])0\d{1,2}[-.)\s]{0,2}\d{3,4}[-.\s]?\d{4}(?!\d)",
+    "이메일": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+",
+    "카드번호": r"(?<!\d)\d{4}[-\s]\d{4}[-\s]\d{4}[-\s]\d{4}(?!\d)",
+    "사업자등록번호": r"(?<!\d)\d{3}-\d{2}-\d{5}(?!\d)",
+    "차량번호": rf"(?<!\d)\d{{2,3}}\s?[{PLATE}]\s?\d{{4}}(?!\d)",
+    "이름·주소·계좌": r"(?:성명|이름|담당자?+|계약자|예금주|주소|계좌(?:번호)?+)[^\S\r\n]*[:：]?[^\S\r\n]*(\S[^\r\n]{0,40})",
+}
+
+Box = tuple[float, float, float, float]  # 왼쪽, 아래, 오른쪽, 위
+Spot = Box | str | None  # 글자의 자리: PDF는 사각형, 엑셀은 칸 주소
+Chars = list[tuple[str, Spot]]
+
+
+class Mask(BaseModel):
+    """가릴 자리 하나. PDF와 사진은 box, 엑셀은 cell."""
+
+    page: int = Field(ge=1, le=MAX_PAGES)
+    box: tuple[FiniteFloat, FiniteFloat, FiniteFloat, FiniteFloat] | None = None
+    cell: str | None = Field(None, max_length=10)
+
+
+def around(spots: Sequence[Spot], pad: float = 0.0) -> Box | None:
+    """글자 자리들을 모두 덮는 사각형."""
+    boxes = [s for s in spots if isinstance(s, tuple)]
+    if not boxes:
+        return None
+    left, bottom, right, top = zip(*boxes, strict=True)
+    return min(left) - pad, min(bottom) - pad, max(right) + pad, max(top) + pad
+
+
+def find(chars: Chars, page: int) -> list[dict[str, Any]]:
+    """개인정보로 보이는 자리. 한 값이 두 줄에 걸치면 줄마다 나눈다."""
+    text = "".join(c for c, _ in chars)
+    spans: dict[tuple[int, int], str] = {}
+    for kind, pattern in PII.items():
+        for m in re.finditer(pattern, text):
+            start, end = m.span(m.lastindex or 0)
+            for line in re.finditer(r"[^\r\n]+", text[start:end]):
+                spans.setdefault((start + line.start(), start + line.end()), kind)
+    out: list[dict[str, Any]] = []
+    for (start, end), kind in sorted(spans.items()):
+        spots = [s for _, s in chars[start:end] if s]
+        if not spots:
+            continue
+        where = {"cell": spots[0]} if isinstance(spots[0], str) else {"box": around(spots, pad=2.0)}
+        out.append({"id": f"{page}-{len(out)}", "type": kind, **where})
+    return out
+
+
+def _covers(mask: Mask, spot: Spot) -> bool:
+    if isinstance(spot, str):
+        return mask.cell == spot
+    if spot is None or mask.box is None:
+        return False
+    x, y = (spot[0] + spot[2]) / 2, (spot[1] + spot[3]) / 2
+    left, bottom, right, top = mask.box
+    return left <= x <= right and bottom <= y <= top
+
+
+def hide(chars: Chars, masks: list[Mask]) -> Chars:
+    """칠한 칸 안의 글자를 빼고, 이어진 만큼 [가림] 하나로 바꾼다."""
+    out: Chars = []
+    hidden = False
+    for c, spot in chars:
+        hit = any(_covers(m, spot) for m in masks)
+        if hit and not hidden:
+            out += [(h, None) for h in HIDDEN]
+        if not hit:
+            out.append((c, spot))
+        hidden = hit
+    return out
+
+
+def paint(image: Image.Image, masks: list[Mask], scale: float) -> None:
+    """그림에 검은 칸을 칠한다. 좌표의 원점은 왼쪽 아래라 위아래를 뒤집는다."""
+    draw = ImageDraw.Draw(image)
+    for m in masks:
+        if m.box:
+            left, bottom, right, top = m.box
+            x0, x1 = sorted((left * scale, right * scale))
+            y0, y1 = sorted((image.height - top * scale, image.height - bottom * scale))
+            draw.rectangle((x0, y0, x1, y1), fill="black")

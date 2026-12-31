@@ -1,0 +1,66 @@
+{
+ "domain": "wedding",
+ "answer": {
+  "vendor": "마 스튜디오",
+  "money_unit": "won",
+  "package_price": {
+   "raw": "3,050,000원",
+   "quote": "패키지 3,050,000원 (부가세 포함)",
+   "page": 1
+  },
+  "vat": "included",
+  "vat_quote": "패키지 3,050,000원 (부가세 포함)",
+  "items": [
+   {
+    "key": "photo_files",
+    "label": "원본 파일",
+    "state": "separate",
+    "amount": {
+     "raw": "350,000원",
+     "quote": "원본 파일 350,000원",
+     "page": 1
+    }
+   },
+   {
+    "key": "dress_fitting",
+    "label": "드레스 피팅비",
+    "state": "included",
+    "amount": {
+     "raw": null,
+     "quote": "드레스 피팅비 포함",
+     "page": 1
+    }
+   },
+   {
+    "key": "early_start",
+    "label": "얼리 스타트",
+    "state": "separate",
+    "amount": {
+     "raw": "80,000원",
+     "quote": "얼리 스타트 80,000원",
+     "page": 1
+    }
+   },
+   {
+    "key": "helper",
+    "label": "헬퍼비",
+    "state": "separate",
+    "amount": {
+     "raw": "240,000원",
+     "quote": "헬퍼비 240,000원",
+     "page": 1
+    }
+   },
+   {
+    "key": "album",
+    "label": "액자",
+    "state": "separate",
+    "amount": {
+     "raw": "120,000원",
+     "quote": "액자 120,000원",
+     "page": 1
+    }
+   }
+  ]
+ }
+}

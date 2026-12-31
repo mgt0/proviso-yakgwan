@@ -1,0 +1,85 @@
+{
+ "domain": "subscription",
+ "answer": {
+  "vendor": "누리가전",
+  "product": "공기청정기 NR-25",
+  "money_unit": "won",
+  "term": {
+   "raw": "60개월",
+   "quote": "약정 기간 60개월",
+   "page": 1
+  },
+  "monthly": [
+   {
+    "from_month": 1,
+    "to_month": 60,
+    "value": {
+     "raw": "39,000원",
+     "quote": "월 구독료 39,000원 (제휴카드 할인 적용)",
+     "page": 1
+    }
+   }
+  ],
+  "list_monthly": {
+   "raw": "45,000원",
+   "quote": "할인 전 월 구독료 45,000원",
+   "page": 1
+  },
+  "upfront": {
+   "raw": "없음",
+   "quote": "초기 비용 없음",
+   "page": 1
+  },
+  "register_fee": {
+   "raw": "100,000원",
+   "quote": "면제받은 등록비 100,000원은 남은 기간만큼 나누어 냅니다.",
+   "page": 1
+  },
+  "pickup_fee": {
+   "raw": "50,000원",
+   "quote": "제품 회수비 50,000원을 냅니다.",
+   "page": 1
+  },
+  "benefit_refund": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "penalty": [
+   {
+    "from_month": 1,
+    "to_month": 12,
+    "value": {
+     "raw": "30%",
+     "quote": "1년 이내 30%",
+     "page": 1
+    }
+   },
+   {
+    "from_month": 13,
+    "to_month": 24,
+    "value": {
+     "raw": "20%",
+     "quote": "1년 경과 후 2년 이내 20%",
+     "page": 1
+    }
+   },
+   {
+    "from_month": 25,
+    "to_month": 60,
+    "value": {
+     "raw": "10%",
+     "quote": "2년 경과 후 약정 만료 전 10%",
+     "page": 1
+    }
+   }
+  ],
+  "ownership": "transfer",
+  "ownership_quote": "약정이 끝나면 제품의 소유권은 고객에게 이전됩니다.",
+  "cash_price": {
+   "raw": "1,890,000원",
+   "quote": "일시불 구매 가격 1,890,000원",
+   "page": 1
+  }
+ }
+}

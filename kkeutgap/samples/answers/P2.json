@@ -1,0 +1,79 @@
+{
+ "domain": "purchase",
+ "answer": {
+  "vendor": "나래가구",
+  "money_unit": "won",
+  "items": [
+   {
+    "name": "학생용 책상",
+    "spec": "600x400",
+    "qty": {
+     "raw": "10",
+     "quote": "학생용 책상 600x400 10 185,000 1,850,000",
+     "page": 1
+    },
+    "unit_price": {
+     "raw": "185,000",
+     "quote": "학생용 책상 600x400 10 185,000 1,850,000",
+     "page": 1
+    },
+    "amount": {
+     "raw": "1,850,000",
+     "quote": "학생용 책상 600x400 10 185,000 1,850,000",
+     "page": 1
+    }
+   },
+   {
+    "name": "학생용 의자",
+    "spec": "5호",
+    "qty": {
+     "raw": "20",
+     "quote": "학생용 의자 5호 20 80,000 1,600,000",
+     "page": 1
+    },
+    "unit_price": {
+     "raw": "80,000",
+     "quote": "학생용 의자 5호 20 80,000 1,600,000",
+     "page": 1
+    },
+    "amount": {
+     "raw": "1,600,000",
+     "quote": "학생용 의자 5호 20 80,000 1,600,000",
+     "page": 1
+    }
+   }
+  ],
+  "discount": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "stated_total": {
+   "raw": "3,450,000",
+   "quote": "총액 3,450,000원 (부가세 포함)",
+   "page": 1
+  },
+  "vat": "included",
+  "vat_quote": "총액 3,450,000원 (부가세 포함)",
+  "shipping": {
+   "state": "included",
+   "amount": {
+    "raw": null,
+    "quote": "배송비와 설치비 포함 금액입니다.",
+    "page": 1
+   },
+   "vat": "unknown"
+  },
+  "install": {
+   "state": "included",
+   "amount": {
+    "raw": null,
+    "quote": "배송비와 설치비 포함 금액입니다.",
+    "page": 1
+   },
+   "vat": "unknown"
+  },
+  "valid_until": "견적일로부터 30일",
+  "payment_terms": "설치 확인 후 카드 또는 계좌이체"
+ }
+}

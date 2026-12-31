@@ -1,0 +1,79 @@
+{
+ "domain": "purchase",
+ "answer": {
+  "vendor": "라온오피스",
+  "money_unit": "won",
+  "items": [
+   {
+    "name": "회의용 테이블",
+    "spec": "1800x900",
+    "qty": {
+     "raw": "4",
+     "quote": "회의용 테이블 1800x900 4 120,000 460,000",
+     "page": 1
+    },
+    "unit_price": {
+     "raw": "120,000",
+     "quote": "회의용 테이블 1800x900 4 120,000 460,000",
+     "page": 1
+    },
+    "amount": {
+     "raw": "460,000",
+     "quote": "회의용 테이블 1800x900 4 120,000 460,000",
+     "page": 1
+    }
+   },
+   {
+    "name": "사무용 의자",
+    "spec": "메시",
+    "qty": {
+     "raw": "12",
+     "quote": "사무용 의자 메시 12 95,000 1,140,000",
+     "page": 1
+    },
+    "unit_price": {
+     "raw": "95,000",
+     "quote": "사무용 의자 메시 12 95,000 1,140,000",
+     "page": 1
+    },
+    "amount": {
+     "raw": "1,140,000",
+     "quote": "사무용 의자 메시 12 95,000 1,140,000",
+     "page": 1
+    }
+   }
+  ],
+  "discount": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "stated_total": {
+   "raw": "1,600,000",
+   "quote": "합계(부가세 별도) 1,600,000",
+   "page": 1
+  },
+  "vat": "separate",
+  "vat_quote": "합계(부가세 별도)",
+  "shipping": {
+   "state": "included",
+   "amount": {
+    "raw": null,
+    "quote": "배송비 포함",
+    "page": 1
+   },
+   "vat": "unknown"
+  },
+  "install": {
+   "state": "separate",
+   "amount": {
+    "raw": "80,000",
+    "quote": "설치비 80,000",
+    "page": 1
+   },
+   "vat": "separate"
+  },
+  "valid_until": null,
+  "payment_terms": null
+ }
+}

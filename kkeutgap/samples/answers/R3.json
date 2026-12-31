@@ -1,0 +1,57 @@
+{
+ "domain": "rental",
+ "answer": {
+  "vendor": "다솔렌트",
+  "car": "중형 세단 2.0",
+  "money_unit": "won",
+  "term": {
+   "raw": "48개월",
+   "quote": "계약 기간 48개월",
+   "page": 1
+  },
+  "prepaid": {
+   "raw": "없음",
+   "quote": "선납금 없음",
+   "page": 1
+  },
+  "deposit": {
+   "raw": "3,000,000원",
+   "quote": "보증금 3,000,000원 (만기 때 돌려드림)",
+   "page": 1
+  },
+  "monthly_after_prepaid": "unknown",
+  "monthly_after_prepaid_quote": null,
+  "annual_km": {
+   "raw": "20,000km",
+   "quote": "주행거리 연 20,000km 이하",
+   "page": 1
+  },
+  "over_km_fee": {
+   "raw": "200원",
+   "quote": "초과 주행 1km당 200원",
+   "page": 1
+  },
+  "penalty": [
+   {
+    "from_month": 1,
+    "to_month": 48,
+    "value": {
+     "raw": "25%",
+     "quote": "중도해지수수료율 25%",
+     "page": 1
+    }
+   }
+  ],
+  "buyout": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "includes": [],
+  "monthly": {
+   "raw": "498,000원",
+   "quote": "월 렌트료 498,000원",
+   "page": 1
+  }
+ }
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "서버와 화면이 주고받는 형식",
+    "files": ["kkeutgap/app.py", "kkeutgap/compare.py", "kkeutgap/static/app.js", "kkeutgap/static/mask.js", "kkeutgap/static/review.js", "kkeutgap/static/result.js", "kkeutgap/static/chart.js"],
+    "check": "응답 열쇠 이름과 오류 코드"
+  },
+  {
+    "name": "모르는 값의 이름",
+    "files": ["kkeutgap/domains/purchase.py", "kkeutgap/domains/subscription.py", "kkeutgap/domains/wedding.py", "kkeutgap/domains/rental.py", "kkeutgap/static/result.js", "app/lib/screens/compare.dart"],
+    "check": "total()이 unknown·cases에 적는 이름과 result.js의 PLACES, compare.dart의 _placeOf. 다르면 [값 넣기]가 그 칸으로 가지 못한다"
+  },
+  {
+    "name": "AI가 받은 문서를 쓰는 방식",
+    "files": ["kkeutgap/pipeline/extract.py", "kkeutgap/static/index.html", "app/lib/screens/settings.dart", "app/lib/screens/files.dart", "app/lib/screens/coach.dart"],
+    "check": "부르는 회사(extract.py의 GEMINI)와 화면마다의 동의·안내 문구(받는 곳, 쓰는 방식, 나이). 유료로 바꾸면 문구도 바꾼다"
+  },
+  {
+    "name": "서버와 앱이 주고받는 형식",
+    "files": ["kkeutgap/app.py", "kkeutgap/compare.py", "kkeutgap/pipeline/terms.py", "app/lib/api.dart", "app/lib/screens/terms.dart", "app/lib/screens/coach.dart", "app/lib/screens/cover.dart", "app/lib/screens/quote.dart", "app/lib/screens/compare.dart", "app/lib/screens/files.dart", "app/lib/screens/settings.dart"],
+    "check": "주소, 응답 열쇠 이름, 오류 코드, 조항 상태(matched·photo·check)"
+  },
+  {
+    "name": "보장 찾기 선택지",
+    "files": ["kkeutgap/cover.py", "kkeutgap/pipeline/policy.py", "app/lib/screens/cover.dart"],
+    "check": "home·work·extras 값의 이름, 보장 종류(key)의 이름"
+  },
+  {
+    "name": "부품표 양식",
+    "files": ["kkeutgap/bom.py", "app/lib/screens/quote.dart"],
+    "check": "양식마다의 칸 이름과 순서"
+  },
+  {
+    "name": "견적서 배치",
+    "files": ["app/lib/pdf.dart", "app/lib/screens/quote.dart"],
+    "check": "PDF와 미리보기의 칸, 합계 계산, 글"
+  },
+  {
+    "name": "환경 변수 이름",
+    "files": ["kkeutgap/config.py", "kkeutgap/keys.py", "kkeutgap/.env.example", "render.yaml", "kkeutgap/README.md"],
+    "check": "키와 설정의 이름, 기본값"
+  },
+  {
+    "name": "계정과 기록",
+    "files": ["kkeutgap/app.py", "kkeutgap/accounts.py", "app/lib/cloud.dart", "app/lib/session.dart", "firestore.rules"],
+    "check": "주소와 응답 열쇠, 오류 코드와 글, 기록의 칸·종류·길이·개수"
+  },
+  {
+    "name": "공개 주소",
+    "files": [".firebaserc", "firebase.json", "app/live.json", "render.yaml", "kkeutgap/app.py"],
+    "check": "Firebase 프로젝트와 Render 이름, 화면이 연결할 수 있는 주소(CSP). firebase.json의 CSP에서 connect-src 밖은 app.py의 APP_CSP와 같다"
+  }
+]

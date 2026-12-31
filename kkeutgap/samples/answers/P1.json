@@ -1,0 +1,79 @@
+{
+ "domain": "purchase",
+ "answer": {
+  "vendor": "가온가구",
+  "money_unit": "won",
+  "items": [
+   {
+    "name": "학생용 책상",
+    "spec": "600x400",
+    "qty": {
+     "raw": "10",
+     "quote": "학생용 책상 600x400 10 180,000 1,800,000",
+     "page": 1
+    },
+    "unit_price": {
+     "raw": "180,000",
+     "quote": "학생용 책상 600x400 10 180,000 1,800,000",
+     "page": 1
+    },
+    "amount": {
+     "raw": "1,800,000",
+     "quote": "학생용 책상 600x400 10 180,000 1,800,000",
+     "page": 1
+    }
+   },
+   {
+    "name": "학생용 의자",
+    "spec": "5호",
+    "qty": {
+     "raw": "20",
+     "quote": "학생용 의자 5호 20 65,000 1,300,000",
+     "page": 1
+    },
+    "unit_price": {
+     "raw": "65,000",
+     "quote": "학생용 의자 5호 20 65,000 1,300,000",
+     "page": 1
+    },
+    "amount": {
+     "raw": "1,300,000",
+     "quote": "학생용 의자 5호 20 65,000 1,300,000",
+     "page": 1
+    }
+   }
+  ],
+  "discount": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "stated_total": {
+   "raw": "3,100,000",
+   "quote": "합계 금액 3,100,000원 (부가세 별도)",
+   "page": 1
+  },
+  "vat": "separate",
+  "vat_quote": "합계 금액 3,100,000원 (부가세 별도)",
+  "shipping": {
+   "state": "separate",
+   "amount": {
+    "raw": "110,000",
+    "quote": "배송비 110,000원(부가세 포함)",
+    "page": 1
+   },
+   "vat": "included"
+  },
+  "install": {
+   "state": "included",
+   "amount": {
+    "raw": "무료",
+    "quote": "설치비 무료",
+    "page": 1
+   },
+   "vat": "unknown"
+  },
+  "valid_until": "2027년 1월 31일까지",
+  "payment_terms": "납품 후 30일 이내 현금"
+ }
+}

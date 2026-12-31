@@ -1,0 +1,66 @@
+{
+ "domain": "wedding",
+ "answer": {
+  "vendor": "나 스튜디오",
+  "money_unit": "won",
+  "package_price": {
+   "raw": "3,350,000원",
+   "quote": "스튜디오, 드레스, 메이크업 패키지 3,350,000원",
+   "page": 1
+  },
+  "vat": "included",
+  "vat_quote": "모든 금액은 부가세 포함입니다.",
+  "items": [
+   {
+    "key": "photo_files",
+    "label": "원본과 수정본 파일",
+    "state": "included",
+    "amount": {
+     "raw": null,
+     "quote": "원본과 수정본 파일 포함",
+     "page": 1
+    }
+   },
+   {
+    "key": "dress_fitting",
+    "label": "드레스 피팅비",
+    "state": "included",
+    "amount": {
+     "raw": null,
+     "quote": "드레스 피팅비 포함",
+     "page": 1
+    }
+   },
+   {
+    "key": "early_start",
+    "label": "얼리 메이크업",
+    "state": "included",
+    "amount": {
+     "raw": null,
+     "quote": "얼리 메이크업 포함",
+     "page": 1
+    }
+   },
+   {
+    "key": "helper",
+    "label": "헬퍼비",
+    "state": "not_mentioned",
+    "amount": {
+     "raw": null,
+     "quote": null,
+     "page": null
+    }
+   },
+   {
+    "key": "album",
+    "label": "앨범과 액자",
+    "state": "included",
+    "amount": {
+     "raw": null,
+     "quote": "앨범과 액자 포함",
+     "page": 1
+    }
+   }
+  ]
+ }
+}

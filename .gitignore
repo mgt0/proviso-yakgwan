@@ -1,0 +1,19 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+.env
+*.db
+*.db-journal
+.firebase/
+firebase-debug.log
+
+# 작업 메모와 도구 설정 (이 PC에만)
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+PLAN.md
+.claude/
+.playwright-mcp/

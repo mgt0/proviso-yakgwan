@@ -1,0 +1,79 @@
+{
+ "domain": "purchase",
+ "answer": {
+  "vendor": "마루사무가구",
+  "money_unit": "thousand_won",
+  "items": [
+   {
+    "name": "학생용 책상",
+    "spec": "600x400",
+    "qty": {
+     "raw": "10",
+     "quote": "학생용 책상 600x400 10 175 1,750",
+     "page": 1
+    },
+    "unit_price": {
+     "raw": "175",
+     "quote": "학생용 책상 600x400 10 175 1,750",
+     "page": 1
+    },
+    "amount": {
+     "raw": "1,750",
+     "quote": "학생용 책상 600x400 10 175 1,750",
+     "page": 1
+    }
+   },
+   {
+    "name": "학생용 의자",
+    "spec": "5호",
+    "qty": {
+     "raw": "20",
+     "quote": "학생용 의자 5호 20 78 1,560",
+     "page": 1
+    },
+    "unit_price": {
+     "raw": "78",
+     "quote": "학생용 의자 5호 20 78 1,560",
+     "page": 1
+    },
+    "amount": {
+     "raw": "1,560",
+     "quote": "학생용 의자 5호 20 78 1,560",
+     "page": 1
+    }
+   }
+  ],
+  "discount": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "stated_total": {
+   "raw": "3,310",
+   "quote": "합계 3,310 (부가세 포함)",
+   "page": 1
+  },
+  "vat": "included",
+  "vat_quote": "합계 3,310 (부가세 포함)",
+  "shipping": {
+   "state": "separate",
+   "amount": {
+    "raw": "50,000",
+    "quote": "배송비 50,000원 별도(부가세 포함)",
+    "page": 1
+   },
+   "vat": "included"
+  },
+  "install": {
+   "state": "separate",
+   "amount": {
+    "raw": null,
+    "quote": "설치비 별도 문의",
+    "page": 1
+   },
+   "vat": "unknown"
+  },
+  "valid_until": null,
+  "payment_terms": null
+ }
+}

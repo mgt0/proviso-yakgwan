@@ -1,0 +1,76 @@
+{
+ "domain": "subscription",
+ "answer": {
+  "vendor": "온누리렌탈",
+  "product": "냉온정수기 ON-5",
+  "money_unit": "won",
+  "term": {
+   "raw": "60개월",
+   "quote": "약정 기간 60개월",
+   "page": 1
+  },
+  "monthly": [
+   {
+    "from_month": 1,
+    "to_month": 60,
+    "value": {
+     "raw": "32,000원",
+     "quote": "월 임대료 32,000원",
+     "page": 1
+    }
+   }
+  ],
+  "list_monthly": {
+   "raw": "38,000원",
+   "quote": "할인 전 월 임대료 38,000원",
+   "page": 1
+  },
+  "upfront": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "register_fee": {
+   "raw": "90,000원",
+   "quote": "등록비 90,000원(남은 기간만큼)",
+   "page": 2
+  },
+  "pickup_fee": {
+   "raw": "45,000원",
+   "quote": "철거비 45,000원",
+   "page": 2
+  },
+  "benefit_refund": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "penalty": [
+   {
+    "from_month": 1,
+    "to_month": 18,
+    "value": {
+     "raw": "30%",
+     "quote": "18개월 이내 30%",
+     "page": 2
+    }
+   },
+   {
+    "from_month": 19,
+    "to_month": 60,
+    "value": {
+     "raw": "10%",
+     "quote": "19개월부터 만료 전 10%",
+     "page": 2
+    }
+   }
+  ],
+  "ownership": "unknown",
+  "ownership_quote": null,
+  "cash_price": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  }
+ }
+}

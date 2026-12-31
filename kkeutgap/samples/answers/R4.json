@@ -1,0 +1,57 @@
+{
+ "domain": "rental",
+ "answer": {
+  "vendor": "라온렌트",
+  "car": "중형 세단 2.0",
+  "money_unit": "won",
+  "term": {
+   "raw": "48개월",
+   "quote": "계약 기간 48개월",
+   "page": 1
+  },
+  "prepaid": {
+   "raw": "3,600,000원",
+   "quote": "선납금 3,600,000원",
+   "page": 1
+  },
+  "deposit": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "monthly_after_prepaid": "unknown",
+  "monthly_after_prepaid_quote": null,
+  "annual_km": {
+   "raw": "30,000km",
+   "quote": "약정 거리 연 30,000km",
+   "page": 1
+  },
+  "over_km_fee": {
+   "raw": "150원",
+   "quote": "초과 1km당 150원",
+   "page": 1
+  },
+  "penalty": [
+   {
+    "from_month": 1,
+    "to_month": 48,
+    "value": {
+     "raw": "20%",
+     "quote": "중도 해지 수수료 20%",
+     "page": 1
+    }
+   }
+  ],
+  "buyout": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "includes": [],
+  "monthly": {
+   "raw": "448,000원",
+   "quote": "월 렌트료 448,000원",
+   "page": 1
+  }
+ }
+}

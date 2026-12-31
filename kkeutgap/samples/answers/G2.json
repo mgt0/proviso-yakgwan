@@ -1,0 +1,67 @@
+{
+ "domain": "subscription",
+ "answer": {
+  "vendor": "다온렌탈",
+  "product": "정수기 DO-7",
+  "money_unit": "won",
+  "term": {
+   "raw": "3년",
+   "quote": "의무 사용 기간 3년",
+   "page": 1
+  },
+  "monthly": [
+   {
+    "from_month": 1,
+    "to_month": 36,
+    "value": {
+     "raw": "29,900원",
+     "quote": "월 렌탈료 29,900원",
+     "page": 1
+    }
+   }
+  ],
+  "list_monthly": {
+   "raw": "29,900원",
+   "quote": "정상 월 렌탈료 29,900원",
+   "page": 1
+  },
+  "upfront": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "register_fee": {
+   "raw": "없음",
+   "quote": "등록비 없음",
+   "page": 1
+  },
+  "pickup_fee": {
+   "raw": "30,000원",
+   "quote": "반환 비용 30,000원은 고객이 부담합니다.",
+   "page": 1
+  },
+  "benefit_refund": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "penalty": [
+   {
+    "from_month": 1,
+    "to_month": 36,
+    "value": {
+     "raw": "10%",
+     "quote": "남은 렌탈료의 10%를 위약금으로 청구합니다.",
+     "page": 1
+    }
+   }
+  ],
+  "ownership": "return",
+  "ownership_quote": "의무 사용 기간이 지나면 제품을 반납하거나 다시 계약할 수 있습니다.",
+  "cash_price": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  }
+ }
+}

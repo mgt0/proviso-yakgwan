@@ -1,0 +1,66 @@
+{
+ "domain": "wedding",
+ "answer": {
+  "vendor": "다 스튜디오",
+  "money_unit": "won",
+  "package_price": {
+   "raw": "275만원",
+   "quote": "스드메 패키지 275만원, 부가세 별도입니다.",
+   "page": 1
+  },
+  "vat": "separate",
+  "vat_quote": "스드메 패키지 275만원, 부가세 별도입니다.",
+  "items": [
+   {
+    "key": "photo_files",
+    "label": "원본 파일",
+    "state": "separate",
+    "amount": {
+     "raw": "38만 5천원",
+     "quote": "원본 파일 38만 5천원",
+     "page": 1
+    }
+   },
+   {
+    "key": "dress_fitting",
+    "label": "피팅비",
+    "state": "separate",
+    "amount": {
+     "raw": "5만원",
+     "quote": "피팅비 5만원",
+     "page": 1
+    }
+   },
+   {
+    "key": "early_start",
+    "label": "얼리비",
+    "state": "separate",
+    "amount": {
+     "raw": "7만 7천원",
+     "quote": "얼리비 7만 7천원",
+     "page": 1
+    }
+   },
+   {
+    "key": "helper",
+    "label": "헬퍼비",
+    "state": "separate",
+    "amount": {
+     "raw": "25만원",
+     "quote": "헬퍼비 25만원",
+     "page": 1
+    }
+   },
+   {
+    "key": "album",
+    "label": "앨범 추가",
+    "state": "separate",
+    "amount": {
+     "raw": null,
+     "quote": "앨범 추가 별도 문의",
+     "page": 1
+    }
+   }
+  ]
+ }
+}

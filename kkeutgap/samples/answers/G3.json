@@ -1,0 +1,76 @@
+{
+ "domain": "subscription",
+ "answer": {
+  "vendor": "새봄가전",
+  "product": "의류관리기 SB-3",
+  "money_unit": "won",
+  "term": {
+   "raw": "48개월",
+   "quote": "약정 48개월",
+   "page": 1
+  },
+  "monthly": [
+   {
+    "from_month": 1,
+    "to_month": 48,
+    "value": {
+     "raw": "27,900원",
+     "quote": "월 27,900원",
+     "page": 1
+    }
+   }
+  ],
+  "list_monthly": {
+   "raw": "36,900원",
+   "quote": "제휴카드 할인을 뺀 월 요금은 36,900원이며",
+   "page": 1
+  },
+  "upfront": {
+   "raw": "없음",
+   "quote": "초기 비용 없음",
+   "page": 1
+  },
+  "register_fee": {
+   "raw": "없음",
+   "quote": "등록비 없음",
+   "page": 1
+  },
+  "pickup_fee": {
+   "raw": "40,000원",
+   "quote": "회수비 40,000원",
+   "page": 1
+  },
+  "benefit_refund": {
+   "raw": "70,000원",
+   "quote": "사은품 금액 70,000원을 돌려줍니다.",
+   "page": 1
+  },
+  "penalty": [
+   {
+    "from_month": 1,
+    "to_month": 24,
+    "value": {
+     "raw": "30%",
+     "quote": "1~24개월 30%",
+     "page": 1
+    }
+   },
+   {
+    "from_month": 25,
+    "to_month": 48,
+    "value": {
+     "raw": "20%",
+     "quote": "25~48개월 20%",
+     "page": 1
+    }
+   }
+  ],
+  "ownership": "transfer",
+  "ownership_quote": "약정 만료 시 소유권 이전",
+  "cash_price": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  }
+ }
+}

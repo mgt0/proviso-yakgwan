@@ -1,0 +1,94 @@
+{
+ "domain": "subscription",
+ "answer": {
+  "vendor": "하람전자",
+  "product": "식기세척기 HR-12",
+  "money_unit": "won",
+  "term": {
+   "raw": "60개월",
+   "quote": "계약 기간 60개월",
+   "page": 1
+  },
+  "monthly": [
+   {
+    "from_month": 1,
+    "to_month": 12,
+    "value": {
+     "raw": "19,900원",
+     "quote": "1~12개월 19,900원",
+     "page": 1
+    }
+   },
+   {
+    "from_month": 13,
+    "to_month": 60,
+    "value": {
+     "raw": "34,900원",
+     "quote": "13~60개월 34,900원",
+     "page": 1
+    }
+   }
+  ],
+  "list_monthly": {
+   "raw": "34,900원",
+   "quote": "할인 전 월 요금 34,900원",
+   "page": 1
+  },
+  "upfront": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "register_fee": {
+   "raw": "80,000원",
+   "quote": "등록비 80,000원은 해지할 때 남은 기간만큼 청구합니다.",
+   "page": 1
+  },
+  "pickup_fee": {
+   "raw": "없음",
+   "quote": "회수비는 없음",
+   "page": 1
+  },
+  "benefit_refund": {
+   "raw": null,
+   "quote": null,
+   "page": null
+  },
+  "penalty": [
+   {
+    "from_month": 1,
+    "to_month": 12,
+    "value": {
+     "raw": "30%",
+     "quote": "12개월 이내 30%",
+     "page": 1
+    }
+   },
+   {
+    "from_month": 13,
+    "to_month": 36,
+    "value": {
+     "raw": "20%",
+     "quote": "13~36개월 20%",
+     "page": 1
+    }
+   },
+   {
+    "from_month": 37,
+    "to_month": 60,
+    "value": {
+     "raw": "10%",
+     "quote": "37개월 이후 10%",
+     "page": 1
+    }
+   }
+  ],
+  "ownership": "unknown",
+  "ownership_quote": null,
+  "cash_price": {
+   "raw": "1,650,000원",
+   "quote": "일시불가 1,650,000원",
+   "page": 1
+  }
+ }
+}
