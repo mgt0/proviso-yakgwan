@@ -153,11 +153,13 @@ def check(found: Terms, pages: list[Page]) -> dict[str, Any]:
     facts = {name: _fact(name, getattr(found, name), by_number) for name in READ}
     seen = ["".join(c["quote"].split()) for c in clauses if c["status"] == "matched"]
     for name, (topic, title, easy, first, question) in LEFT_OUT.items():
-        fact = facts[name]
-        quote = "".join(fact["quote"].split()) if fact else ""
-        if fact and not any(quote in s or s in quote for s in seen):
+        fact, raw = facts[name], getattr(found, name).raw
+        if not fact or not fact["value"]:  # "위약금 없음"을 내는 돈으로 적지 않는다
+            continue
+        quote = "".join(fact["quote"].split())
+        if not any(quote in s or (s in quote and numbers(s, raw)) for s in seen):
             spot = _place(fact["quote"], fact["page"], by_number) or {}
-            text = {"title": title, "easy": easy.format(getattr(found, name).raw), "topic": topic, "article": None}
+            text = {"title": title, "easy": easy.format(raw), "topic": topic, "article": None}
             rest = {"quote": fact["quote"][:MAX_SAID], "first": first, "ask": question, "status": "matched"}
             clauses.append({**text, **rest, **spot})
     return {"company": found.company, "clauses": clauses, "facts": facts}

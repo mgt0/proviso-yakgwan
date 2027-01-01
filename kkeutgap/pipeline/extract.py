@@ -97,7 +97,7 @@ def ask(system: str, contents: list[Any], schema: type[pydantic.BaseModel]) -> t
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": contents,
         "generationConfig": {
-            "maxOutputTokens": 16000,
+            "maxOutputTokens": 32000,  # 110개 조항짜리 약관이 15,600~17,600을 썼다
             "responseMimeType": "application/json",
             "responseJsonSchema": schema.model_json_schema(),
             "thinkingConfig": {"thinkingLevel": "low"},

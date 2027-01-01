@@ -114,6 +114,21 @@ def test_clause_left_out_by_ai_comes_back_from_the_numbers():
     assert "10,000원" in back["easy"]
 
 
+def test_left_out_clause_needs_a_real_amount_and_looks_at_the_number():
+    """위약금 0%를 "위약금을 내요"로 바꾸지 않고, 앞부분만 옮긴 조항은 금액을 담은 것으로 치지 않는다."""
+    line = "그만두면 위약금은 0%이며 하루 9,000원을 공제한다"
+    half = {"article": "제1조", "topic": "t", "title": "t", "easy": "e", "quote": "그만두면 위약금은 0%", "page": 1}
+    none = {"raw": None, "quote": None, "page": None}
+    facts = dict.fromkeys(terms.READ, none) | {
+        "penalty": {"raw": "0%", "quote": "위약금은 0%이며", "page": 1},
+        "daily": {"raw": "9,000원", "quote": line, "page": 1},
+    }
+    found = terms.Terms.model_validate({"company": None, "clauses": [{**half, "first": True, "ask": None}], **facts})
+    got = terms.check(found, [read.Page(1, 1, 1, [(c, None) for c in line], True)])
+    assert got["facts"]["penalty"]["value"] == 0
+    assert [c["title"] for c in got["clauses"]] == ["t", "그만두면 다닌 날만큼 빼요"]
+
+
 def test_coach_list_numbers_cannot_be_read_as_article_numbers(monkeypatch):
     """목록 9번이 제6조일 때 AI가 제9조라는 뜻으로 9를 적으면 엉뚱한 조항을 근거로 보여 준다."""
     clauses = [{"article": f"제{n}조", "quote": f"문장 {n}", "page": 1} for n in (9, 5, 14)]
