@@ -1,6 +1,7 @@
 """숫자 읽기, 원문 대조, 검산."""
 
 import copy
+import ctypes
 import json
 
 import pytest
@@ -194,3 +195,9 @@ def test_scans_are_left_to_people(doc):
     values, warnings = judged(*load(doc))
     assert '"matched"' not in json.dumps(values)
     assert any("사진이나 스캔" in w for w in warnings)
+
+
+def test_pdf_opens_where_long_is_64_bits(monkeypatch):
+    """리눅스 서버는 long이 8바이트다. PDFium은 int를 받는다."""
+    monkeypatch.setattr(ctypes, "c_long", ctypes.c_longlong)
+    assert load("P1")[2][0].has_text

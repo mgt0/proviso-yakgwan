@@ -183,7 +183,7 @@ def _on_screen(page: pypdfium2.PdfPage, width: float, height: float) -> Callable
     """PDF 안의 좌표를 눈에 보이는 쪽의 좌표로 바꾼다. 옆으로 돌려 저장한 쪽도 맞는다."""
 
     def point(x: float, y: float) -> tuple[float, float]:
-        a, b = ctypes.c_long(), ctypes.c_long()
+        a, b = ctypes.c_int(), ctypes.c_int()
         pdfium.FPDF_PageToDevice(page.raw, 0, 0, round(width * 100), round(height * 100), 0, x, y, a, b)
         return a.value / 100, height - b.value / 100
 
