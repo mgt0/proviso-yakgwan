@@ -17,7 +17,8 @@ SYSTEM = f"""당신은 약관을 처음 읽는 20대가 알아듣게 풀어 쓰�
 법률 판단, 유불리 판정, 상품 추천은 하지 않습니다.
 
 푸는 방법
-1. 조항마다 하나씩 적습니다. 한 조항에 따로 알아야 할 내용이 둘이면 둘로 나눕니다.
+1. 문서의 첫 조항부터 마지막 조항까지 차례로, 하나도 빠뜨리지 않고 적습니다.
+   ①②③처럼 항이 나뉜 조항은 항마다 하나씩 적습니다.
 2. title은 그 조항에서 읽는 사람에게 생기는 일을 25자 안의 "~해요" 문장으로 적습니다.
 3. easy는 두 문장 안에서 풉니다. 문서에 없는 이유나 숫자를 보태지 않습니다.
 4. topic은 "해지", "자동 연장", "보관"처럼 두 어절 안의 이름입니다.
@@ -38,8 +39,12 @@ SYSTEM = f"""당신은 약관을 처음 읽는 20대가 알아듣게 풀어 쓰�
 
 COACH = f"""당신은 약관 풀이를 받은 20대의 질문에 답합니다. 아래 조항만 근거로 씁니다.
 
-1. 조항에 답이 있으면 known을 true로 하고, clause에 근거로 쓴 조항의 번호를 적습니다.
-2. 조항에 없는 내용이면 known을 false로, clause를 null로 하고, 없다는 것과 어디에 물어보면 되는지를 적습니다.
+1. 질문과 관련된 조항이 하나라도 있으면 known을 true로 하고, clause에 가장 중요한 근거 조항의 number를 적습니다.
+   답의 일부만 있어도 true입니다. 적힌 기준(위약금 비율, 빼는 금액, 기한)을 모두 말하고, 더 알아야 할 것을 덧붙입니다.
+   조항에 적힌 금액은 되묻지 않고 그 금액으로 계산합니다. 다닌 날수처럼 조항에 없고 사용자만 아는 것만 되묻습니다.
+   조항에 없는 계산 방법은 보태지 않습니다.
+2. 관련된 조항이 하나도 없을 때만 known을 false로, clause를 null로 하고, 없다는 것과 업체에 물어볼 말을 적습니다.
+   조항에 적힌 것을 없다고 말하지 않습니다.
 3. answer는 첫 문장에 답을 적고 세 문장 안에서 끝냅니다. 모든 문장을 "~해요"체로 쓰고 인사말은 붙이지 않습니다.
 4. 숫자를 계산했으면 steps에 한 줄씩 {{label, amount}}로 적습니다. label은 짧은 이름만, amount는 "660,000원"처럼 쉼표를 넣어
    적습니다. 계산하지 않았으면 빈 목록입니다.
@@ -102,6 +107,33 @@ def explain(pages: list[Page]) -> tuple[dict[str, Any], Usage]:
     return check(found, pages), usage
 
 
+# AI가 계산 칸에는 옮기고 조항에서는 빠뜨렸을 때 쓰는 풀이: 이름, 제목, 풀이, 먼저 볼 조항인지, 물어볼 말
+LEFT_OUT = {
+    "penalty": (
+        "해지",
+        "그만두면 위약금을 내요",
+        "해지할 때 위약금은 {}예요.",
+        True,
+        "위약금은 어떤 금액으로 계산하나요?",
+    ),
+    "daily": (
+        "해지",
+        "그만두면 다닌 날만큼 빼요",
+        "다닌 하루마다 {}씩 빼요.",
+        True,
+        "하루에 빼는 금액은 어떻게 정했나요?",
+    ),
+    "notice": (
+        "자동 연장",
+        "끝나기 전에 미리 알려야 해요",
+        "알려야 하는 기한: {}",
+        True,
+        "언제까지 어떻게 알리면 되나요?",
+    ),
+    "fee": ("이용료", "내는 돈이 정해져 있어요", "내는 돈은 {}이에요.", False, None),
+}
+
+FIRST = 1001  # 코치에게 주는 조항 목록의 첫 번호. 1부터 세면 AI가 "제9조"를 9번으로 적는다
 MAX_ARTICLE, MAX_SAID = 60, 2000  # 코치에게 다시 보낼 때 받는 길이
 
 
@@ -119,6 +151,15 @@ def check(found: Terms, pages: list[Page]) -> dict[str, Any]:
         cut = {"article": c.article and c.article[:MAX_ARTICLE], "quote": c.quote[:MAX_SAID]}  # 찾은 뒤에 자른다
         clauses.append({**c.model_dump(), **cut, "status": status, **(place or {})})
     facts = {name: _fact(name, getattr(found, name), by_number) for name in READ}
+    seen = ["".join(c["quote"].split()) for c in clauses if c["status"] == "matched"]
+    for name, (topic, title, easy, first, question) in LEFT_OUT.items():
+        fact = facts[name]
+        quote = "".join(fact["quote"].split()) if fact else ""
+        if fact and not any(quote in s or s in quote for s in seen):
+            spot = _place(fact["quote"], fact["page"], by_number) or {}
+            text = {"title": title, "easy": easy.format(getattr(found, name).raw), "topic": topic, "article": None}
+            rest = {"quote": fact["quote"][:MAX_SAID], "first": first, "ask": question, "status": "matched"}
+            clauses.append({**text, **rest, **spot})
     return {"company": found.company, "clauses": clauses, "facts": facts}
 
 
@@ -158,8 +199,10 @@ def answered(found: Answer, clauses: list[dict[str, Any]]) -> dict[str, Any]:
 
 def coach(clauses: list[dict[str, Any]], talk: list[dict[str, str]]) -> tuple[dict[str, Any], Usage]:
     """talk는 {"role", "text"} 목록이고 마지막은 사용자의 질문이다."""
-    given = [{"number": i, "article": c["article"], "quote": c["quote"]} for i, c in enumerate(clauses, 1)]
+    given = [{"number": i, "article": c["article"], "quote": c["quote"]} for i, c in enumerate(clauses, FIRST)]
     head = "약관 조항:\n" + json.dumps(given, ensure_ascii=False)
     contents = [{"role": "user" if t["role"] == "user" else "model", "parts": [{"text": t["text"]}]} for t in talk]
     found, usage = ask(COACH + "\n\n" + head, contents, Answer)
+    if found.clause:
+        found.clause -= FIRST - 1
     return answered(found, clauses), usage

@@ -102,6 +102,31 @@ def test_photo_clause_is_not_called_missing():
     assert [c["status"] for c in terms.check(found, pages)["clauses"]] == ["photo", "check", "check"]
 
 
+def test_clause_left_out_by_ai_comes_back_from_the_numbers():
+    """AI가 하루 공제를 계산 칸에만 옮기고 조항에서 빠뜨려도 화면과 코치가 본다."""
+    saved = json.loads((config.ROOT / "samples" / "answers" / "T1.json").read_text(encoding="utf-8"))["answer"]
+    pages = read.read((config.ROOT / "samples" / "docs" / "T1.pdf").read_bytes())[1]
+    whole = terms.check(terms.Terms.model_validate(saved), pages)["clauses"]
+    assert len(whole) == len(saved["clauses"])  # 이미 있는 조항은 두 번 넣지 않는다
+    saved["clauses"] = [c for c in saved["clauses"] if "10,000원" not in c["quote"]]
+    (back,) = [c for c in terms.check(terms.Terms.model_validate(saved), pages)["clauses"] if "10,000원" in c["quote"]]
+    assert (back["status"], back["first"], back["page"]) == ("matched", True, 2)
+    assert "10,000원" in back["easy"]
+
+
+def test_coach_list_numbers_cannot_be_read_as_article_numbers(monkeypatch):
+    """목록 9번이 제6조일 때 AI가 제9조라는 뜻으로 9를 적으면 엉뚱한 조항을 근거로 보여 준다."""
+    clauses = [{"article": f"제{n}조", "quote": f"문장 {n}", "page": 1} for n in (9, 5, 14)]
+
+    def fake(system, contents, schema):
+        given = json.loads(system.split("약관 조항:\n")[1])
+        assert not {g["number"] for g in given} & set(range(1, 100))
+        return schema(known=True, answer="빼요", steps=[], clause=given[0]["number"]), None
+
+    monkeypatch.setattr(terms, "ask", fake)
+    assert terms.coach(clauses, [{"role": "user", "text": "q"}])[0]["source"]["article"] == "제9조"
+
+
 def test_coach_answer_without_clause_is_not_known():
     a = terms.Answer(known=True, answer="돼요", steps=[terms.Step(label="a", amount="1원")], clause=9)
     assert terms.answered(a, [{"article": "제1조", "quote": "q", "page": 1}]) == {
